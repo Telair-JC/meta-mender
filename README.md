@@ -1,67 +1,68 @@
-# hellforge-rebalanced
-Rebalance mod for Hellforge. Increases high-end difficulty, improves gameplay 'feel' and weapon handling, buffs underperforming equipment, and reworks equipment without an effective role in the arsenal.
+# Meta Mender
 
-**Current version: 1.2.0** · Made for game build 25480438, the build HellForge runs.
+The core of the rebalance modpack.
 
-[Full patch notes](https://telair-jc.github.io/hellforge-rebalanced/) · [Releases](../../releases)
+Part of the **Helldivers Hotfixer Modpack**, a set of HellForge mods for Helldivers 2 ([github.com/Telair-JC/helldivers-hotfixer](https://github.com/Telair-JC/helldivers-hotfixer)). Required together with Weakpoint Wrangler. Included in: Complete Experience.
+
+**Version 0.9.0 (beta).** Patch notes: [Complete](https://telair-jc.github.io/helldivers-hotfixer/complete.html), [Vanilla+](https://telair-jc.github.io/helldivers-hotfixer/vanilla-plus.html). Per-mod changes: [CHANGELOG.md](CHANGELOG.md).
 
 ## What it does
 
-- **Increased difficulty at the high end.** Higher difficulties get more combat pressure to make up for the equipment power creep of recent years. D7–D10 get bigger encounter and guard budgets and more frequent, more simultaneous patrols. The original D10 settings now sit between D8 and D9, and D10 becomes a bridge to the HellForge D11 missions. Only enemy density and patrol density are touched, through settings the F8 menu exposes.
-- **Snappier handling.** Game-wide changes to handling, ergonomics, sway, recoil, reload speed and ammo economy make weapons feel more responsive.
-- **A narrower power gap.** The gap between the most meta equipment and the weakest is closed mostly by raising the underperformers. A few systems that weren't worth equipping, such as Stun Grenades, the Re-Educator and Shields, get light reworks.
-- **More build variety.** More equipment can fill the utility role of plugging bug holes and interacting with mission objectives such as the Solo Silo. For example, the Plasma weapons, the Bolt Pistol, the Loyalist's charged shot and the Re-Educator can now destroy bug holes, bot fabricators and warp ships.
-- **Limited, necessary nerfs.** A few systems warp the game's power balance too aggressively, and the Supply Bag is the main one: it now holds 2 supplies instead of 4. Ammo for the Ultimatum, Breacher, Missile Pistol, Grenade Pistol and stims was rebuilt around that change, so the totals stay similar.
+- The hardest difficulties get more enemies. Difficulties 7–10 have bigger encounter and guard budgets and more frequent, more simultaneous patrols, to offset the power creep in equipment. Original Difficulty 10 settings now sit between 8 & 9, and 10 becomes a bridge to the HellForge Difficulty 11 missions.
+- Light enemy tuning. Charger leg flesh is more fragile, Impaler tentacles can be killed, and Alpha Commanders & Warriors bleed out slightly faster. Wretches can be killed via headshots, but bleed out slowly when downed. Enemy death explosion blast radii are smaller and less annoying.
+- Narrows the gap between the best and worst gear. Underperformers are raised toward the meta picks instead of the meta being pulled down, so more weapons, grenades and stratagems are worth taking.
+- Ballistic primaries get the biggest weapon rework. They had fallen behind the explosive primaries and fire/chemical weapons. Most now hit harder, penetrate more armor and stagger more, depending on their role. The Liberator family fires faster, and the heavier rifles fire slower to balance their bigger hits.
+- Ballistic secondaries are more able to compete with their explosive counterparts through damage, accuracy, and ammo increases. Re-Educator reworked to better fill a crowd control niche.
+- Support weapons are retuned across all five groups. Plasma weapons get more demolition force, and the flamethrowers' fire application and damage per minute are matched to the Cremator. The Railgun returns to (nearly) its former glory, with a fully charged shot able to over-penetrate and kill Charger legs in a single shot. Anti-Materiel Rifle is better at dealing with material. Laser Cannon has a more defined role for clearing chaff and elite enemies.
+- Grenades reworked across the board to meet the power level of the best performers, being pushed more to the role of a more powerful and limited resource. Grenades are slightly more plentiful on average (to offset Supply Bag changes), Stun Grenades work against more large enemies, and Frag/Explosive grenades are worth using.
+- Stratagems are retuned. Many Orbital cooldowns are shortened, Eagles re-arm faster, Expendables have more uptime. Sentries, Orbitals, Companions, Backpacks, and Shields have all received some tuning to give them more distinct roles.
+- Limited and targeted nerfs to a handful of balance-warping equipment, with the Supply Bag being most notable (now holding 2 supplies instead of 4).
+- Ammo and reloads generally improved. Many weapons carry more spare magazines and reload slightly faster. Ammo for the Ultimatum, Breacher, Missile Pistol, Grenade Pistol and stims is slightly more plentiful to adapt to Supply Bag changes.
+- A handful of armor passives and boosters are also adjusted: Reduced Signature, Scout, Surplus EAT Allocation, and the Sample Scanner and Sample Extricator.
+- More gear can handle objectives. The Plasma primary and secondary weapons, Bolt Pistol, JAR-5 Dominator, and the Re-Educator can now destroy bug holes, bot fabricators and warp ships.
 
-## What's Changed?
+## Code
 
-[Almost everything - link to full patch notes](https://telair-jc.github.io/hellforge-rebalanced/) · [Changelog](CHANGELOG.md)
+Besides the stats files, a small code part (src/meta_mender.c) makes the Bile Titan, Spore Burst Bile Titan, Impaler, Factory Strider spawners and Vox Engine stunnable, and sets the G-6 Frag and TM-1 Lure Mine shrapnel to 400. The aiming of the Factory Strider and the Vox Engine can be disrupted by Stun Grenades, but this does not prevent them from firing. Another (src/mod_content.c) applies the values for weapons and stratagems that other mods add. A third (src/lens_focus.c) sets the LAS-12 Sai's Focusing lens spread to 15.
 
-## Partner Mods
+## Other mods it tunes when they are installed
 
-### Required
-
-These are required for the intended gameplay experience:
-
-- **[Weakpoint Lock-On](https://github.com/Telair-JC/weakpoint-lockon)**: Balance of tracking weapons, guard dogs, sentries, and arc weapons is all tested with this mod in mind. Without this mod, the Spear is likely unsalvageable. Without it, gameplay experience won't work as-intended for any weapons which track, and arc weapons in particular.
-- **[Smarter Guard Dogs & Sentries](https://hf-mod.com/Mods/Details/80)**: Balance of guard dogs and sentries was tuned with this mod in mind. Without it, gameplay experience isn't going to work quite as-intended, especially for some guard dogs.
-
-### Recommended
-
-These are highly recommended pairings for the gameplay experience:
-
-- **[Helldivers Survival Rework](https://hf-mod.com/Mods/Details/14)**: Significantly reduces stim tax, noticeably increases Helldiver survivability, and reduces total reinforcements. It's a different feel for the game, but in my opinion it's an improvement, especially if playing with increased enemy levels.
-
-### Optional
-
-These are mods where I am actively trying to maintain equipment balance for:
-
-- **[Scope of Authority Backport](https://hf-mod.com/Mods/Details/52)**: Backport for Scope of Authority warbond, currently a bit buggy in 0.4.0 release but will be improved with 0.5.0. Yes, the Sightliner one-shots Hulk eyes (and pays for it with reduced ammunition).
-- **[AR-23L Liberator Legacy backport](https://www.nexusmods.com/helldivers2/mods/19036)**: The Liberty Day Liberator Legacy, backported by alazynoob. Rebalanced here as a high fire rate Liberator variant restricted to burst fire (replacing its auto mode) and semi, with the shared Liberator round and magazine changes. Optional: the rebalance simply skips it if the mod isn't installed.
-- **Giblett's Laser Bushwhacker and Laser DMR**: Optional energy weapons; their damage, spread and sway are set by this mod's code when they are installed, and skipped when they are not.
-- **[Beelzebub's Stratagem Pack](https://hf-mod.com/Mods/Details/4)**: Stratagem pack by Beelzebub, adds a number of interesting tools to the arsenal. Balance of many of these was inconsistent with the system I'd been working on, and have been adjusted accordingly. This does include some nerfs. More adjustments likely after 0.5.0 release.
-- **[Custom Stratagem Compendium](https://hf-mod.com/Mods/Details/1)**: Similar to above, a number of interesting new arsenal tools. Rebalancing of these is ongoing, and will include both buffs and nerfs. More adjustments likely after 0.5.0 release.
-- **[Pick your Bots/Bugs/Squids](https://hf-mod.com/Mods/Details/17)**: This balance pack is balancing around the top ~20% of equipment in the game, and let's face it... the game just isn't that difficult with a competent team and gear that powerful, even at the increased threat levels of this mod. This lets you make it genuinely hard. Personally, if I'm playing with at least 2 people, I recommend making breaches more scary by reducing the reinforcement cost of units in the breach, but up to you to experiment. In the future I may make presets to recommend, but that's a ways down the road.
-- **[Armored Overhaul](https://hf-mod.com/Mods/Details/15)**: This mod is very cool, and very fun, but if you use this mod you should almost certainly limit all versions of the tank stratagems to a single use per game. If I build a modpack in the future, this will be in it and tanks will be single use.
+Giblett's Laser Bushwhacker, Laser DMR, Rail Tank, Laser Tank, AMW-20 Apex, LAS-44 Nova, Incinerator, Pylon Launcher, Incendiary Gatling Barrage, Orbital Arc Barrage and Orbital Plasma Barrage; Scope of Authority's R-40 Sightliner and P-44 Mist; the Stratagem Compendium's Orbital Gas Barrage, Orbital EMS Barrage and HMG Sentry; the HELLDIVERS X DUNE warbond's CE-96 Lasgun; and the AR-23L Liberator Legacy. Nothing here needs them: a mod that is not installed has its values skipped with one log line.
 
 ## Install
 
-1. Close HellForge.
-2. Download `hellforge-rebalanced-1.2.0.zip` from [Releases](../../releases) and copy the mod folder from it into `<your HellForge folder>\mods\`, replacing any older copy of this mod.
-3. Clear F8's Local Stats. Changes you apply in the HellForge Editor are saved as Local Stats and always win over mods, so while they are present you will see a stats-conflict notice on the changed fields. The mod folder's own `README.md` explains how.
-4. Start HellForge and press **PLAY**.
+1. Put `meta-mender-0.9.0.zip` in `<HellForge>\mods` (keep it as the zip).
+2. Switch it on on the Mods page.
+3. Play. Changes apply to the next session.
 
-If you don't like one of my changes, you can change it back in the Editor. Save your preset before clearing it.
+### Load order
 
-## Feedback
+No order is needed against the pack's other mods. Where two mods change the same stat, the one higher up the Mods page wins.
 
-Balance changes come from 600+ hours of gameplay testing over about two months. The system is not perfect and feedback is welcome, especially on grenades. Please be specific: use enemy break points and equipment comparisons to justify recommendations, and be open to discussion.
+### Co-op
+
+Flagged as a shared gameplay mod: every player in a lobby must run the same copy. HellForge compares gameplay mods between the players and refuses a join when the files differ; MOD SYNC can offer a joiner the host's copy.
+
+## Log
+
+`mod-local.meta-mender.log` (under the CONSOLE page's log folder). It lists every value applied, refused or skipped.
+
+## Credits
+
+- Written for the Helldivers Hotfixer Modpack by Telair.
+- Values for weapons and stratagems added by other mods are for those mods by their authors (Giblett, SkyeShade, alazynoob); they are changed only while installed.
+- cJSON (MIT, Dave Gamble) parses the values files; its licence is in cJSON-LICENSE.txt.
 
 ## Repo layout
 
-- `titan-stun/` is the mod folder (manifest, stats files and C source).
-- `docs/` is the patch-notes site (enable GitHub Pages with source `main`, folder `/docs`).
+```
+meta-mender/ the mod folder: hellforge-mod.json, hellforge-stats.json, mod-content-stats.json, src/ (meta_mender.c, mod_content.c, lens_focus.c, lens_focus.h, mod_pages.h, cJSON), icon.png
+CHANGELOG.md
+LICENSE
+```
 
-## License
+License: MIT, see `LICENSE`.
 
-MIT, see `LICENSE`. `titan-stun/src/cJSON.*` is under its own license (`titan-stun/cJSON-LICENSE.txt`).
+## Releasing (maintainers)
+
+Nothing in this mod holds the game's own bytes. Use **Prepare for sharing** (or `prepare-for-sharing.bat`) all the same, so every mod in the pack is zipped the same way, and upload `<HellForge>\exports\meta-mender-0.9.0.zip` to the Release.

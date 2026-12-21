@@ -1,31 +1,15 @@
 # Changelog
 
-Every value is listed old → new on the [full patch notes](https://telair-jc.github.io/hellforge-rebalanced/).
+Every value is listed old → new on the [Complete patch notes](https://telair-jc.github.io/helldivers-hotfixer/). "Old" is the game's own value.
 
-## 1.2.0 (2026-12-02)
+## 0.9.0 (beta)
 
-### Added
-- Optional support for Giblett's Laser Bushwhacker and Laser DMR (damage, spread and sway set by code; skipped if not installed)
+Initial release. Meta Mender is the game-balance mod of the Helldivers Hotfixer Modpack: damage, durable damage, armor penetration, stagger, fire rate, projectiles, ammo, reloads and heat on weapons; throwables, stratagems and equipment; armor passives and boosters; enemies; and mission difficulty. Weapon handling (recoil, spread, sway, ergonomics and crosshairs) belongs to Gunplay Governor and attachments to Arsenal Augmenter. Both are listed on the [Vanilla+ patch notes](https://telair-jc.github.io/helldivers-hotfixer/vanilla-plus.html). Required together with Weakpoint Wrangler.
+
+### Includes
+- Optional support for Giblett's Laser Bushwhacker and Laser DMR (damage and the Falchion's heat per shot set by code; skipped if not installed)
+- Optional support for the HELLDIVERS X DUNE warbond's CE-96 Lasgun (damage set by code; skipped if not installed)
+- Optional AR-23L Liberator Legacy support
 - Difficulty 8–11: despawn start, patrol gate and roaming gate values
 - R-40 Sightliner Extended magazine tuning (Scope of Authority Backport)
-
-### Weapons
-- M-105 Stalwart: spread 6 → 3
-- AR-61 Tenderizer: spread now 2
-- SMG-32 Reprimand: spread now 4
-- SMG-203 Gallant: spread now 4
-- SMG/FLAM-34 Stoker: vertical climb now 20, vertical drift now 6
-- M-1000 Maxigun: damage 80 → 90 (durable 18 → 30)
-- P-44 Mist: vertical spread 10 → 5, horizontal spread now 5, vertical climb now 30, horizontal drift now 20
-- AR-23L Liberator Legacy: horizontal climb 7 → 4, durable damage 30, armor penetration 3 at every angle, drag 0.2
-
-### Stratagems and equipment
-- HMG Sentry (Skyeshade): cooldown now 120 s, belt now 150
-- M-1000 Maxigun Backpack: ammo 1000 → 1200, refill 500 → 600
-- Orbital Smoke Strike: cooldown 75 → 60 s
-- Surplus EAT Allocation: uses 2 → 10
-- TD-110 Maelstrom, TD-220 Bastion MK XVI, Laser Tank, Rail Cannon: max uses 1
-- Hulk and turret death blast: outer radius 8 → 5, shockwave radius 12 → 6
-
-## 1.1.1 (2026-11-22)
-- Optional AR-23L Liberator Legacy support
+- LAS-12 Sai: the Focusing lens sets spread to 15 instead of 75 (set by code)

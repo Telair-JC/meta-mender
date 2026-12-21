@@ -12,18 +12,13 @@
       "fire_rate.modes.x": 1200,
       "fire_rate.modes.z": 1200,
       "presentation.traits.1": 658390125,
-      "weapon.ergonomics": 20,
       "weapon.fire_rate": 1200,
-      "weapon.recoil_climb_horizontal": 8,
-      "weapon.recoil_drift_horizontal": 16,
       "weapon.stationary_while_firing": 0,
       "windup.wind_down_seconds": 0.05,
-      "windup.wind_up_seconds": 0.05,
-      "weapon.sway": 0.9
+      "windup.wind_up_seconds": 0.05
     },
     "40-K Meltagun": {
       "beam.primary.length": 18,
-      "weapon.ergonomics": 30,
       "damage.primary.durable_damage": 2800,
       "damage.primary.standard_damage": 2800,
       "charge.level_1": 0.2,
@@ -32,12 +27,7 @@
     },
     "AC-8 Autocannon": {
       "damage.primary.durable_damage": 325,
-      "reload.duration": 2.5,
-      "weapon.ergonomics": 20,
-      "weapon.recoil_climb_horizontal": 10,
-      "weapon.recoil_drift_horizontal": 100,
-      "weapon.recoil_drift_vertical": 400,
-      "weapon.sway": 0.9
+      "reload.duration": 2.5
     },
     "APW-1 Anti-Materiel Rifle": {
       "damage.primary.ap_direct": 5,
@@ -48,93 +38,60 @@
       "projectile.primary.drag": 0.1,
       "projectile.primary.velocity": 900,
       "weapon.capacity": 8,
-      "weapon.ergonomics": 40,
       "weapon.fire_rate": 240,
-      "weapon.recoil_climb_horizontal": 8,
-      "weapon.recoil_climb_vertical": 160,
-      "weapon.recoil_drift_vertical": 120,
-      "weapon.sway": 0.7,
-      "weapon.third_person_reticle": 4
+      "magazine.spare_magazines": 6
     },
     "AR-2 Coyote": {
-      "attachment.muzzle.8mm_compensator.modifier.sway": 1,
-      "attachment.muzzle.8mm_flash_hider.ergonomics_modifier": -5,
-      "attachment.muzzle.8mm_flash_hider.modifier.sway": 1,
-      "attachment.muzzle.8mm_muzzle_brake_custom_assault_rifle_large_calibre.modifier.sway": 1,
       "damage.durable_damage": 50,
       "weapon.capacity": 36,
-      "damage.status_1_strength": 3,
-      "weapon.sway": 0.8
+      "damage.status_1_strength": 2.5
     },
     "AR-23 Liberator": {
-      "attachment.magazine.rifle_5_5x50mm_drum.ergonomics_modifier": -10,
       "attachment.magazine.rifle_5_5x50mm_drum.magazines_from_supply": 8,
       "attachment.magazine.rifle_5_5x50mm_drum.reload_duration": 3,
       "attachment.magazine.rifle_5_5x50mm_drum.spare_magazines": 8,
       "attachment.magazine.rifle_5_5x50mm_drum.starting_magazines": 5,
       "attachment.magazine.rifle_5_5x50mm_extended.reload_duration": 2.5,
-      "attachment.magazine.rifle_5_5x50mm_extended_fastreload.magazines_from_supply": 11,
-      "attachment.magazine.rifle_5_5x50mm_extended_fastreload.spare_magazines": 11,
-      "attachment.magazine.rifle_5_5x50mm_extended_fastreload.starting_magazines": 7,
+      "attachment.magazine.rifle_5_5x50mm_extended_fastreload.magazines_from_supply": 9,
+      "attachment.magazine.rifle_5_5x50mm_extended_fastreload.reload_duration": 2,
+      "attachment.magazine.rifle_5_5x50mm_extended_fastreload.spare_magazines": 9,
+      "attachment.magazine.rifle_5_5x50mm_extended_fastreload.starting_magazines": 6,
       "attachment.magazine.rifle_5_5x50mm_standard.reload_duration": 2,
       "attachment.magazine.rifle_5_5x50mm_standard.starting_magazines": 10,
-      "attachment.underbarrel.laser_sight.ergonomics_modifier": 0,
       "damage.durable_damage": 35,
       "damage.standard_damage": 105,
       "magazine.magazines_from_supply": 11,
       "magazine.spare_magazines": 11,
       "magazine.starting_magazines": 7,
       "projectile.velocity": 850,
-      "weapon.ergonomics": 70,
       "weapon.fire_rate": 720,
-      "weapon.recoil_climb_horizontal": 2,
-      "weapon.recoil_drift_horizontal": 5,
-      "weapon.sway": 0.5,
       "attachment.magazine.rifle_5_5x50mm_standard.spare_magazines": 17,
       "attachment.magazine.rifle_5_5x50mm_standard.magazines_from_supply": 17
     },
     "AR-23A Liberator Carbine": {
-      "attachment.magazine.rifle_5_5x50mm_drum_carbine.ergonomics_modifier": -10,
       "attachment.magazine.rifle_5_5x50mm_drum_carbine.magazines_from_supply": 8,
       "attachment.magazine.rifle_5_5x50mm_drum_carbine.spare_magazines": 8,
       "attachment.magazine.rifle_5_5x50mm_drum_carbine.starting_magazines": 5,
-      "attachment.magazine.rifle_5_5x50mm_standard_fastreload.starting_magazines": 10,
-      "attachment.underbarrel.flashlight.ergonomics_modifier": 0,
-      "weapon.ergonomics": 65,
+      "attachment.magazine.rifle_5_5x50mm_standard_fastreload.reload_duration": 1.5,
+      "attachment.magazine.rifle_5_5x50mm_standard_fastreload.starting_magazines": 8,
       "weapon.fire_rate": 960,
-      "weapon.recoil_climb_vertical": 25,
-      "weapon.recoil_drift_horizontal": 15,
-      "weapon.recoil_drift_vertical": 15,
-      "weapon.sway": 0.6,
-      "attachment.magazine.rifle_5_5x50mm_standard_fastreload.spare_magazines": 17,
-      "attachment.magazine.rifle_5_5x50mm_standard_fastreload.magazines_from_supply": 17
+      "attachment.magazine.rifle_5_5x50mm_standard_fastreload.spare_magazines": 14,
+      "attachment.magazine.rifle_5_5x50mm_standard_fastreload.magazines_from_supply": 14
     },
     "AR-23C Liberator Concussive": {
       "damage.durable_damage": 30,
       "damage.standard_damage": 90,
       "projectile.velocity": 750,
-      "weapon.fire_rate": 640,
-      "weapon.recoil_climb_horizontal": 8,
-      "weapon.recoil_drift_horizontal": 20,
-      "weapon.sway": 0.6
+      "weapon.fire_rate": 640
     },
     "AR-23P Liberator Penetrator": {
-      "attachment.muzzle.5_5mm_muzzle_brake_custom_penetrator.modifier.sway": 1,
       "damage.durable_damage": 30,
       "damage.stagger": 15,
       "damage.standard_damage": 90,
       "projectile.drag": 0.2,
-      "weapon.ergonomics": 65,
-      "weapon.fire_rate": 720,
-      "weapon.recoil_climb_horizontal": 4,
-      "weapon.recoil_climb_vertical": 20,
-      "weapon.sway": 0.5,
-      "attachment.muzzle.5_5mm_compensator.modifier.sway": 1,
-      "attachment.muzzle.5_5mm_flash_hider.modifier.sway": 1,
-      "attachment.muzzle.5_5mm_flash_hider.ergonomics_modifier": -5
+      "weapon.fire_rate": 600
     },
     "AR-32 Pacifier": {
-      "attachment.muzzle.5mm_muzzle_brake_custom_karbin.modifier.sway": 1,
       "damage.durable_damage": 25,
       "damage.stagger": 20,
       "damage.standard_damage": 75,
@@ -143,9 +100,7 @@
       "magazine.spare_magazines": 10,
       "magazine.starting_magazines": 7,
       "reload.duration": 2.5,
-      "weapon.fire_rate": 720,
-      "weapon.recoil_climb_horizontal": 6,
-      "weapon.sway": 0.6
+      "weapon.fire_rate": 720
     },
     "AR-59 Suppressor": {
       "attachment.magazine.whisper_rifle_5_5x50mm_drum.magazines_from_supply": 8,
@@ -157,19 +112,13 @@
       "damage.durable_damage": 35,
       "damage.stagger": 15,
       "damage.standard_damage": 105,
-      "weapon.ergonomics": 65,
-      "weapon.recoil_climb_horizontal": 2,
-      "weapon.recoil_drift_horizontal": 5,
-      "weapon.sway": 0.6,
-      "attachment.magazine.whisper_rifle_5_5x50mm_drum.ergonomics_modifier": -10,
       "attachment.magazine.whisper_rifle_5_5x50mm_standard.spare_magazines": 17,
       "attachment.magazine.whisper_rifle_5_5x50mm_standard.magazines_from_supply": 17
     },
     "AR-61 Tenderizer": {
-      "attachment.muzzle.8mm_muzzle_brake_custom_tenderdizer.modifier.sway": 1,
-      "damage.durable_damage": 55,
+      "damage.durable_damage": 50,
       "damage.stagger": 25,
-      "damage.standard_damage": 165,
+      "damage.standard_damage": 150,
       "fire_rate.modes.z": 720,
       "magazine.magazines_from_supply": 9,
       "magazine.spare_magazines": 9,
@@ -178,33 +127,18 @@
       "projectile.velocity": 700,
       "reload.duration": 2.5,
       "weapon.capacity": 36,
-      "weapon.ergonomics": 60,
-      "weapon.recoil_climb_horizontal": 6,
-      "weapon.recoil_climb_vertical": 60,
-      "weapon.recoil_drift_horizontal": 15,
-      "weapon.recoil_drift_vertical": 40,
-      "weapon.sway": 0.6,
-      "weapon.fire_rate": 540,
-      "weapon.horizontal_spread": 2,
-      "weapon.vertical_spread": 2
+      "weapon.fire_rate": 540
     },
     "AR/GL-21 One-Two": {
-      "attachment.muzzle.8mm_muzzle_break.modifier.sway": 1,
-      "damage.durable_damage": 55,
-      "damage.standard_damage": 165,
+      "damage.durable_damage": 50,
+      "damage.standard_damage": 150,
       "magazine.magazines_from_supply": 7,
       "magazine.spare_magazines": 7,
       "magazine.starting_magazines": 5,
       "projectile.drag": 0.5,
       "reload.duration": 3,
       "weapon.capacity": 30,
-      "weapon.ergonomics": 50,
-      "weapon.fire_rate": 600,
-      "weapon.recoil_climb_horizontal": 6,
-      "weapon.recoil_climb_vertical": 45,
-      "weapon.recoil_drift_horizontal": 15,
-      "weapon.recoil_drift_vertical": 30,
-      "weapon.sway": 0.7
+      "weapon.fire_rate": 600
     },
     "AR/GL-21 One-Two / underbarrel": {
       "damage.durable_damage": 2,
@@ -216,8 +150,7 @@
       "reload.duration": 2,
       "rounds.rounds_from_supply": 6,
       "rounds.spare_rounds": 12,
-      "rounds.starting_rounds": 6,
-      "weapon.sway": 0.8
+      "rounds.starting_rounds": 6
     },
     "ARC-12 Blitzer": {
       "arc.chain_count": 2,
@@ -225,10 +158,7 @@
       "arc.range": 30,
       "damage.durable_damage": 30,
       "damage.standard_damage": 40,
-      "weapon.fire_rate": 60,
-      "weapon.horizontal_spread": 500,
-      "weapon.vertical_spread": 300,
-      "weapon.sway": 0.8
+      "weapon.fire_rate": 60
     },
     "ARC-3 Arc Thrower": {
       "arc.primary.chain_count": 4,
@@ -236,8 +166,7 @@
       "arc.primary.range": 50,
       "damage.primary.durable_damage": 163,
       "presentation.traits.1": 612466998,
-      "presentation.traits.2": 1064601703,
-      "weapon.sway": 0.8
+      "presentation.traits.2": 1064601703
     },
     "AX/AR-23 Guard Dog / gun": {
       "reload.duration": 3,
@@ -265,38 +194,24 @@
       "damage.primary.stagger": 45,
       "damage.primary.status_3_strength": 10
     },
-    "B/FLAM-80 Cremator": {
-      "weapon.ergonomics": 20
-    },
     "B/MD C4 Pack": {
       "explosion.detonation.damage.durable_damage": 2400,
       "explosion.detonation.damage.standard_damage": 2400
     },
     "BR-14 Adjudicator": {
-      "attachment.muzzle.8mm_muzzle_brake_custom_adjudicator.modifier.sway": 1,
-      "damage.durable_damage": 50,
+      "damage.durable_damage": 45,
       "damage.stagger": 20,
-      "damage.standard_damage": 150,
+      "damage.standard_damage": 135,
       "magazine.magazines_from_supply": 10,
       "magazine.spare_magazines": 10,
       "projectile.drag": 0.4,
       "reload.duration": 2.5,
-      "weapon.ergonomics": 50,
-      "weapon.fire_rate": 540,
-      "weapon.recoil_climb_horizontal": 4,
-      "weapon.recoil_drift_horizontal": 10,
-      "weapon.recoil_drift_vertical": 25,
-      "weapon.sway": 0.6
-    },
-    "CB-9 Exploding Crossbow": {
-      "weapon.ergonomics": 50,
-      "weapon.sway": 0.8
+      "weapon.fire_rate": 540
     },
     "CQC-20 Breaching Hammer": {
       "magazine.magazines_from_supply": 12,
       "magazine.spare_magazines": 24,
-      "magazine.starting_magazines": 12,
-      "weapon.ergonomics": 80
+      "magazine.starting_magazines": 12
     },
     "CQC-9 Defoliation Tool": {
       "damage.primary.ap_direct": 4,
@@ -314,27 +229,17 @@
       "presentation.traits.1": 658390125,
       "reload.duration": 1.8,
       "rounds.starting_rounds": 24,
-      "weapon.ergonomics": 60,
-      "weapon.recoil_climb_horizontal": 40,
-      "weapon.recoil_climb_vertical": 240,
-      "weapon.sway": 0.9,
       "damage.durable_damage": 40,
       "damage.standard_damage": 80,
-      "projectile.pellet_count": 10,
-      "weapon.horizontal_spread": 120
+      "projectile.pellet_count": 10
     },
     "EAT-17 Expendable Anti-Tank": {
       "damage.primary.durable_damage": 2400,
-      "damage.primary.standard_damage": 2400,
-      "weapon.ergonomics": 20
+      "damage.primary.standard_damage": 2400
     },
     "EAT-411 Leveller": {
       "explosion.primary_impact.inner_radius": 13,
-      "explosion.primary_impact.outer_radius": 26,
-      "weapon.ergonomics": 20
-    },
-    "EAT-700 Expendable Napalm": {
-      "weapon.ergonomics": 20
+      "explosion.primary_impact.outer_radius": 26
     },
     "FAF-14 Spear": {
       "damage.primary.durable_damage": 5000,
@@ -349,43 +254,31 @@
       "damage.primary.durable_damage": 3,
       "damage.primary.standard_damage": 3,
       "damage.primary.status_1_strength": 3,
-      "magazine.magazines_from_supply": 3,
-      "weapon.ergonomics": 30,
-      "weapon.sway": 0.9
+      "magazine.magazines_from_supply": 3
     },
     "FLAM-66 Torcher": {
       "damage.durable_damage": 3,
       "damage.standard_damage": 3,
       "damage.status_1_strength": 3,
-      "reload.duration": 3,
-      "weapon.ergonomics": 50,
-      "weapon.sway": 0.9
+      "reload.duration": 3
     },
     "GL-15 Evictor": {
       "damage.standard_damage": 20,
       "explosion.primary.impact.inner_radius": 3.5,
-      "explosion.primary.impact.outer_radius": 7.5,
-      "weapon.ergonomics": 60,
-      "weapon.sway": 0.8
+      "explosion.primary.impact.outer_radius": 7.5
     },
     "GL-21 Grenade Launcher": {
       "explosion.primary_impact.damage.durable_damage": 440,
       "explosion.primary_impact.damage.standard_damage": 440,
       "magazine.spare_magazines": 4,
-      "magazine.starting_magazines": 3,
-      "weapon.ergonomics": 30,
-      "weapon.sway": 0.8,
-      "weapon.recoil_drift_horizontal": 90,
-      "weapon.recoil_drift_vertical": 95
+      "magazine.starting_magazines": 3
     },
     "GL-28 Belt-Fed Grenade Launcher": {
       "explosion.primary_impact.damage.durable_damage": 160,
       "explosion.primary_impact.damage.standard_damage": 160,
       "explosion.primary_impact.inner_radius": 3,
       "explosion.primary_impact.outer_radius": 6,
-      "explosion.primary_impact.shockwave_radius": 7,
-      "weapon.ergonomics": 30,
-      "weapon.sway": 0.9
+      "explosion.primary_impact.shockwave_radius": 7
     },
     "GL-52 De-Escalator": {
       "damage.primary_impact_arc.standard_damage": 105,
@@ -395,15 +288,12 @@
       "rounds.rounds_from_supply": 30,
       "rounds.spare_rounds": 42,
       "rounds.starting_rounds": 30,
-      "weapon.ergonomics": 30,
-      "damage.primary_impact_arc.status_1_strength": 2,
-      "weapon.sway": 0.8
+      "damage.primary_impact_arc.status_1_strength": 2
     },
     "GP-20 Ultimatum": {
       "magazine.magazines_from_supply": 2,
       "magazine.spare_magazines": 2,
       "magazine.starting_magazines": 1,
-      "weapon.ergonomics": 40,
       "explosion.primary.impact.damage.ap_slight": 6,
       "explosion.primary.impact.damage.ap_large": 5,
       "explosion.primary.impact.damage.ap_extreme": 4
@@ -411,17 +301,11 @@
     "GP-31 Grenade Pistol": {
       "rounds.rounds_from_supply": 12,
       "rounds.spare_rounds": 16,
-      "rounds.starting_rounds": 12,
-      "weapon.ergonomics": 80,
-      "weapon.recoil_climb_horizontal": 20,
-      "weapon.recoil_climb_vertical": 100,
-      "weapon.recoil_drift_horizontal": 50,
-      "weapon.recoil_drift_vertical": 150
+      "rounds.starting_rounds": 12
     },
     "GR-8 Recoilless Rifle": {
       "explosion.primary_impact.damage.ap_direct": 4,
       "reload.duration": 5,
-      "weapon.sway": 0.8,
       "damage.primary.ap_direct": 16,
       "damage.primary.ap_slight": 16,
       "damage.primary.ap_large": 16,
@@ -440,51 +324,38 @@
       "presentation.traits.1": 658390125,
       "presentation.traits.2": 1325312028,
       "weapon.capacity": 12,
-      "weapon.fire_rate": 180,
-      "weapon.horizontal_spread": 5,
-      "weapon.recoil_climb_horizontal": 120,
-      "weapon.recoil_climb_vertical": 300,
-      "weapon.recoil_drift_horizontal": 60,
-      "weapon.recoil_drift_vertical": 150,
-      "weapon.vertical_spread": 5
+      "weapon.fire_rate": 180
     },
     "LAS-12 Sai": {
-      "attachment.muzzle.laser_blaster_focus.ergonomics_modifier": -5,
-      "damage.durable_damage": 10,
+      "weapon.horizontal_spread": 30,
+      "weapon.vertical_spread": 30,
+      "damage.durable_damage": 16,
       "projectile.velocity": 1300,
-      "weapon.horizontal_spread": 120,
-      "weapon.vertical_spread": 120,
-      "heat.cool_per_second": 6,
+      "heat.cool_per_second": 10,
       "heat.heat_per_shot": 1.8,
       "heat.charge_loss_per_second": 50,
       "heat.firing_charge": 20,
-      "weapon.sway": 0.8,
-      "attachment.magazine.laser_heatsink_blaster_improved_cooldown.heat.cool_per_second": 9,
-      "attachment.magazine.laser_heatsink_blaster_improved_cooldown.ergonomics_modifier": -10
+      "attachment.magazine.laser_heatsink_blaster_improved_cooldown.heat.cool_per_second": 15
     },
     "LAS-13 Trident": {
-      "heat.heat_per_shot": 6,
-      "weapon.horizontal_spread": 150,
-      "weapon.sway": 0.8
+      "damage.durable_damage": 12,
+      "heat.heat_per_shot": 9
     },
     "LAS-16 Sickle": {
-      "damage.durable_damage": 10,
+      "damage.durable_damage": 16,
       "damage.standard_damage": 80,
       "heat.charge_loss_per_second": 50,
       "heat.cool_per_second": 12,
       "heat.firing_charge": 20,
       "heat.heat_per_shot": 1.2,
-      "weapon.fire_rate": 900,
-      "weapon.horizontal_spread": 12,
-      "weapon.vertical_spread": 12,
-      "weapon.sway": 0.8
+      "weapon.fire_rate": 900
     },
     "LAS-17 Double-Edge Sickle": {
       "heat.charge_loss_per_second": 50,
       "heat.cool_per_second": 12,
       "heat.firing_charge": 20,
       "heat.heat_per_shot": 1.2,
-      "heat.level_1.damage.durable_damage": 8,
+      "heat.level_1.damage.durable_damage": 16,
       "heat.level_1.damage.standard_damage": 80,
       "heat.level_1.self_damage.durable_damage": 10,
       "heat.level_1.self_damage.standard_damage": 10,
@@ -492,7 +363,7 @@
       "heat.level_2.damage.ap_direct": 4,
       "heat.level_2.damage.ap_large": 4,
       "heat.level_2.damage.ap_slight": 4,
-      "heat.level_2.damage.durable_damage": 8,
+      "heat.level_2.damage.durable_damage": 16,
       "heat.level_2.damage.standard_damage": 80,
       "heat.level_2.self_damage.durable_damage": 20,
       "heat.level_2.self_damage.standard_damage": 20,
@@ -500,31 +371,25 @@
       "heat.level_3.damage.ap_direct": 5,
       "heat.level_3.damage.ap_large": 5,
       "heat.level_3.damage.ap_slight": 5,
-      "heat.level_3.damage.durable_damage": 8,
+      "heat.level_3.damage.durable_damage": 16,
       "heat.level_3.damage.standard_damage": 80,
       "heat.level_3.self_damage.durable_damage": 50,
       "heat.level_3.self_damage.standard_damage": 50,
       "heat.level_3_threshold": 180,
-      "weapon.fire_rate": 800,
-      "weapon.horizontal_spread": 12,
-      "weapon.sway": 0.8,
-      "weapon.vertical_spread": 12
+      "weapon.fire_rate": 800
     },
     "LAS-22 Shear": {
       "damage.durable_damage": 75,
       "damage.status_1_strength": 1,
       "damage.standard_damage": 300,
-      "weapon.sway": 0.7,
       "presentation.traits.1": 3085090887
     },
     "LAS-5 Scythe": {
       "heat.charge_loss_per_second": 800,
       "heat.firing_charge": 40,
-      "weapon.ergonomics": 75,
       "damage.ap_direct": 3,
       "damage.ap_large": 3,
       "damage.ap_slight": 3,
-      "weapon.sway": 0.7,
       "heat.cool_per_second": 10,
       "heat.heat_per_second": 12,
       "attachment.magazine.laser_heatsink_medium_improved_cooldown.heat.cool_per_second": 15,
@@ -535,9 +400,6 @@
     },
     "LAS-58 Talon": {
       "heat.heat_per_shot": 13,
-      "weapon.horizontal_spread": 0.5,
-      "weapon.sway": 0.8,
-      "weapon.vertical_spread": 0.5,
       "damage.durable_damage": 25
     },
     "LAS-7 Dagger": {
@@ -546,7 +408,6 @@
       "damage.status_1_strength": 1,
       "heat.charge_loss_per_second": 800,
       "heat.firing_charge": 40,
-      "weapon.sway": 0.7,
       "damage.ap_direct": 3,
       "damage.ap_large": 3,
       "damage.ap_slight": 3,
@@ -560,50 +421,33 @@
       "heat.charge_loss_per_second": 400,
       "heat.cool_per_second": 10,
       "heat.firing_charge": 40,
-      "weapon.sway": 0.8
+      "heat.heat_per_second": 10,
+      "heat.heat_per_shot": 2.5
     },
     "LAS-99 Quasar Cannon": {
       "heat.charge_gain_per_second": 50,
       "heat.cool_per_second": 10,
-      "heat.cool_per_second_overheated": 10,
-      "weapon.ergonomics": 30,
-      "weapon.recoil_climb_vertical": 120,
-      "weapon.recoil_drift_vertical": 120,
-      "weapon.sway": 0.8
+      "heat.cool_per_second_overheated": 10
     },
     "M-105 Stalwart": {
       "fire_rate.modes.x": 660,
       "fire_rate.modes.z": 1120,
-      "weapon.fire_rate": 880,
-      "weapon.recoil_climb_horizontal": 6,
-      "weapon.recoil_climb_vertical": 8,
-      "weapon.recoil_drift_horizontal": 12,
-      "weapon.recoil_drift_vertical": 20,
-      "weapon.sway": 0.8,
-      "weapon.horizontal_spread": 3,
-      "weapon.vertical_spread": 3
+      "weapon.fire_rate": 880
     },
     "M6C/SOCOM Pistol": {
       "damage.ap_direct": 3,
       "damage.ap_large": 3,
       "damage.ap_slight": 3,
-      "damage.durable_damage": 55,
+      "damage.durable_damage": 45,
       "damage.stagger": 20,
-      "damage.standard_damage": 165,
+      "damage.standard_damage": 135,
       "presentation.traits.1": 3085090887,
       "projectile.drag": 0.7,
       "projectile.velocity": 330,
-      "weapon.ergonomics": 90,
       "weapon.fire_rate": 450,
-      "weapon.recoil_climb_horizontal": 4,
-      "weapon.recoil_climb_vertical": 60,
-      "weapon.recoil_drift_horizontal": 10,
-      "weapon.sway": 0.8,
       "magazine.spare_magazines": 12,
       "magazine.magazines_from_supply": 12,
-      "magazine.starting_magazines": 8,
-      "weapon.horizontal_spread": 5,
-      "weapon.vertical_spread": 5
+      "magazine.starting_magazines": 8
     },
     "M7S SMG": {
       "damage.ap_direct": 3,
@@ -617,8 +461,7 @@
       "projectile.drag": 0.5,
       "reload.duration": 2,
       "weapon.fire_rate": 900,
-      "damage.durable_damage": 25,
-      "weapon.sway": 0.7
+      "damage.durable_damage": 25
     },
     "M90A Shotgun": {
       "damage.ap_direct": 3,
@@ -628,23 +471,17 @@
       "projectile.pellet_count": 12,
       "rounds.rounds_from_supply": 66,
       "rounds.spare_rounds": 66,
-      "weapon.ergonomics": 60,
       "damage.standard_damage": 50,
-      "weapon.sway": 0.9,
-      "weapon.horizontal_spread": 100,
       "rounds.starting_rounds": 36
     },
     "MA5C Assault Rifle": {
-      "damage.durable_damage": 50,
-      "damage.standard_damage": 150,
+      "damage.durable_damage": 45,
+      "damage.standard_damage": 135,
       "magazine.magazines_from_supply": 10,
       "magazine.spare_magazines": 10,
       "magazine.starting_magazines": 6,
       "reload.duration": 2.6,
-      "weapon.recoil_climb_horizontal": 6,
-      "weapon.recoil_climb_vertical": 40,
-      "weapon.recoil_drift_horizontal": 15,
-      "weapon.sway": 0.7
+      "weapon.fire_rate": 660
     },
     "MG-206 Heavy Machine Gun": {
       "damage.primary.demolition": 20,
@@ -656,33 +493,19 @@
       "projectile.primary.velocity": 800,
       "reload.duration": 5,
       "weapon.capacity": 150,
-      "weapon.ergonomics": 20,
-      "weapon.recoil_climb_horizontal": 18,
-      "weapon.recoil_climb_vertical": 24,
-      "weapon.recoil_drift_horizontal": 24,
-      "weapon.recoil_drift_vertical": 60,
-      "weapon.sway": 0.8,
       "damage.primary.standard_damage": 165
     },
     "MG-43 Machine Gun": {
       "fire_rate.modes.x": 600,
       "weapon.capacity": 200,
-      "weapon.ergonomics": 30,
       "weapon.fire_rate": 750,
-      "weapon.recoil_climb_horizontal": 12,
-      "weapon.recoil_climb_vertical": 16,
-      "weapon.recoil_drift_horizontal": 18,
-      "weapon.recoil_drift_vertical": 40,
-      "weapon.sway": 0.8,
       "damage.primary.durable_damage": 45,
       "damage.primary.standard_damage": 135
     },
     "MGX-42 Bullet Storm": {
       "damage.primary.durable_damage": 30,
       "damage.primary.standard_damage": 90,
-      "projectile.primary.velocity": 650,
-      "weapon.ergonomics": 30,
-      "weapon.sway": 0.7
+      "projectile.primary.velocity": 650
     },
     "MLS-4X Commando": {
       "damage.primary.ap_extreme": 4,
@@ -692,8 +515,7 @@
       "explosion.primary_impact.damage.ap_large": 4,
       "explosion.primary_impact.damage.ap_slight": 4,
       "explosion.primary_impact.damage.durable_damage": 250,
-      "explosion.primary_impact.damage.standard_damage": 250,
-      "weapon.sway": 0.8
+      "explosion.primary_impact.damage.standard_damage": 250
     },
     "MP-98 Knight": {
       "attachment.magazine.smg_9x20mm_top_mounted_extended.magazines_from_supply": 7,
@@ -706,34 +528,25 @@
       "magazine.spare_magazines": 10,
       "magazine.starting_magazines": 6,
       "projectile.drag": 0.6,
-      "weapon.sway": 0.7,
-      "attachment.magazine.smg_9x20mm_top_mounted_extended.ergonomics_modifier": -10
+      "weapon.fire_rate": 1200
     },
     "MS-11 Solo Silo": {
       "explosion.detonation.damage.demolition": 50,
       "explosion.impact.damage.demolition": 50
     },
     "P-113 Verdict": {
-      "damage.durable_damage": 60,
+      "damage.durable_damage": 50,
       "damage.stagger": 25,
-      "damage.standard_damage": 180,
+      "damage.standard_damage": 150,
       "projectile.drag": 0.8,
       "projectile.velocity": 400,
       "reload.duration": 1.5,
-      "weapon.ergonomics": 90,
-      "weapon.recoil_climb_vertical": 80,
-      "weapon.recoil_drift_vertical": 60,
-      "weapon.recoil_drift_horizontal": 25,
-      "weapon.sway": 0.9,
       "magazine.capacity": 12,
       "magazine.spare_magazines": 12,
       "magazine.magazines_from_supply": 12,
-      "magazine.starting_magazines": 8,
-      "weapon.horizontal_spread": 5,
-      "weapon.vertical_spread": 5
+      "magazine.starting_magazines": 8
     },
     "P-19 Redeemer": {
-      "attachment.magazine.pistol_9x20mm_extended.ergonomics_modifier": 0,
       "attachment.magazine.pistol_9x20mm_extended.reload_duration": 2,
       "damage.durable_damage": 30,
       "damage.standard_damage": 90,
@@ -741,30 +554,20 @@
       "magazine.magazines_from_supply": 9,
       "magazine.spare_magazines": 9,
       "magazine.starting_magazines": 6,
-      "projectile.drag": 0.7,
-      "weapon.ergonomics": 80,
-      "weapon.sway": 0.8,
-      "weapon.horizontal_spread": 6,
-      "weapon.vertical_spread": 6
+      "projectile.drag": 0.7
     },
     "P-2 Peacemaker": {
       "attachment.magazine.pistol_12x20mm_standard.reload_duration": 1.5,
-      "damage.durable_damage": 60,
+      "damage.durable_damage": 55,
       "damage.stagger": 20,
-      "damage.standard_damage": 180,
+      "damage.standard_damage": 165,
       "magazine.capacity": 18,
       "magazine.magazines_from_supply": 12,
       "magazine.spare_magazines": 12,
       "magazine.starting_magazines": 8,
       "projectile.drag": 0.8,
       "projectile.mass": 15,
-      "weapon.fire_rate": 600,
-      "weapon.horizontal_spread": 4,
-      "weapon.recoil_climb_horizontal": 6,
-      "weapon.recoil_climb_vertical": 20,
-      "weapon.recoil_drift_horizontal": 15,
-      "weapon.sway": 0.7,
-      "weapon.vertical_spread": 4
+      "weapon.fire_rate": 600
     },
     "P-33 Missile Pistol": {
       "damage.ap_extreme": 5,
@@ -774,14 +577,12 @@
       "explosion.primary.impact.shockwave_radius": 5,
       "function_missile.turn_rate_at_max_angle": 18,
       "magazine.starting_magazines": 2,
-      "reload.duration": 2.5,
-      "weapon.sway": 0.9
+      "reload.duration": 2.5
     },
     "P-34 Breacher": {
       "magazine.magazines_from_supply": 2,
       "presentation.traits.1": 3591930318,
-      "presentation.traits.2": 4044730534,
-      "weapon.sway": 0.9
+      "presentation.traits.2": 4044730534
     },
     "P-35 Re-Educator": {
       "damage.stagger": 45,
@@ -793,8 +594,7 @@
       "reload.duration": 2.5,
       "terminal.primary.impact.explosion": 97,
       "weapon.fire_rate": 60,
-      "weapon.suppressed": 1,
-      "weapon.sway": 0.8
+      "weapon.suppressed": 1
     },
     "P-4 Senator": {
       "damage.durable_damage": 240,
@@ -807,41 +607,26 @@
       "rounds.rounds_from_supply": 36,
       "rounds.spare_rounds": 36,
       "rounds.starting_rounds": 24,
-      "weapon.ergonomics": 70,
-      "weapon.fire_rate": 180,
-      "weapon.horizontal_spread": 2,
-      "weapon.recoil_climb_horizontal": 12,
-      "weapon.recoil_climb_vertical": 160,
-      "weapon.recoil_drift_horizontal": 32,
-      "weapon.recoil_drift_vertical": 120,
-      "weapon.vertical_spread": 2,
-      "weapon.sway": 0.9
+      "weapon.fire_rate": 180
     },
     "P-69 Veto": {
-      "damage.durable_damage": 50,
-      "damage.standard_damage": 150,
+      "damage.durable_damage": 45,
+      "damage.standard_damage": 135,
       "projectile.drag": 0.4,
       "projectile.gravity": 1,
       "reload.duration": 1.6,
-      "weapon.recoil_climb_horizontal": 6,
-      "weapon.recoil_drift_horizontal": 15,
-      "weapon.sway": 0.8,
       "projectile.mass": 10,
       "rounds.spare_rounds": 120,
       "rounds.rounds_from_supply": 120,
-      "rounds.starting_rounds": 72,
-      "weapon.horizontal_spread": 5,
-      "weapon.vertical_spread": 5
+      "rounds.starting_rounds": 72
     },
     "P-72 Crisper": {
       "magazine.spare_magazines": 5,
-      "magazine.starting_magazines": 3,
-      "weapon.sway": 0.9
+      "magazine.starting_magazines": 3
     },
     "P-92 Warrant": {
       "damage.durable_damage": 35,
       "damage.standard_damage": 105,
-      "weapon.sway": 0.8,
       "magazine.spare_magazines": 10,
       "magazine.magazines_from_supply": 10,
       "magazine.starting_magazines": 6
@@ -849,15 +634,7 @@
     "P/40-K Bolt Pistol": {
       "explosion.primary.impact.damage.demolition": 20,
       "presentation.traits.2": 4044730534,
-      "presentation.traits.3": 1325312028,
-      "weapon.ergonomics": 45,
-      "weapon.horizontal_spread": 5,
-      "weapon.recoil_climb_horizontal": 160,
-      "weapon.recoil_climb_vertical": 360,
-      "weapon.recoil_drift_horizontal": 80,
-      "weapon.recoil_drift_vertical": 240,
-      "weapon.vertical_spread": 5,
-      "weapon.sway": 0.9
+      "presentation.traits.3": 1325312028
     },
     "PLAS-1 Scorcher": {
       "damage.ap_direct": 3,
@@ -872,23 +649,14 @@
       "weapon.fire_rate": 360,
       "projectile.drag": 0.5,
       "projectile.velocity": 600,
-      "weapon.sway": 0.7,
-      "weapon.horizontal_spread": 5,
-      "weapon.vertical_spread": 5,
       "damage.durable_damage": 75,
       "damage.standard_damage": 150
     },
     "PLAS-101 Purifier": {
       "explosion.primary.impact.damage.demolition": 20,
-      "weapon.fire_rate": 300,
-      "weapon.sway": 0.8
-    },
-    "PLAS-15 Loyalist": {
-      "weapon.ergonomics": 75,
-      "weapon.sway": 0.8
+      "weapon.fire_rate": 300
     },
     "PLAS-39 Accelerator Rifle": {
-      "attachment.optics.sniper_scope_10x_helghast.ergonomics_modifier": 0,
       "damage.ap_direct": 4,
       "damage.ap_large": 4,
       "damage.ap_slight": 4,
@@ -904,18 +672,10 @@
       "magazine.spare_magazines": 9,
       "magazine.starting_magazines": 6,
       "presentation.traits.1": 658390125,
-      "reload.duration": 3,
-      "weapon.ergonomics": 50,
-      "weapon.sway": 0.8,
-      "weapon.horizontal_spread": 2,
-      "weapon.vertical_spread": 2
+      "reload.duration": 3
     },
     "PLAS-45 Epoch": {
-      "weapon.capacity": 4,
-      "weapon.ergonomics": 30,
-      "weapon.horizontal_spread": 15,
-      "weapon.sway": 0.8,
-      "weapon.vertical_spread": 15
+      "weapon.capacity": 4
     },
     "R-2 Amendment": {
       "damage.ap_direct": 3,
@@ -925,8 +685,7 @@
       "damage.push_force": 15,
       "damage.standard_damage": 210,
       "presentation.traits.1": 3085090887,
-      "reload.duration": 2.5,
-      "weapon.sway": 0.5
+      "reload.duration": 2.5
     },
     "R-2124 Constitution": {
       "damage.ap_direct": 4,
@@ -941,35 +700,18 @@
       "reload.duration": 1.6,
       "rounds.rounds_from_supply": 40,
       "rounds.spare_rounds": 80,
-      "weapon.fire_rate": 90,
-      "weapon.recoil_climb_vertical": 80,
-      "weapon.recoil_drift_vertical": 60,
-      "weapon.sway": 0.5
-    },
-    "R-36 Eruptor": {
-      "weapon.ergonomics": 30
+      "weapon.fire_rate": 90
     },
     "R-4 Hyena": {
       "attachment.magazine.rifle_drake_short.magazine_capacity": 12,
       "attachment.magazine.rifle_drake_short.reload_duration": 2,
       "attachment.magazine.rifle_drake_short.starting_magazines": 6,
-      "attachment.muzzle.9mm_compensator.modifier.sway": 1,
-      "attachment.muzzle.9mm_flash_hider.ergonomics_modifier": -5,
-      "attachment.muzzle.9mm_flash_hider.modifier.sway": 1,
-      "attachment.muzzle.muzzle_brake_custom_drake.modifier.sway": 1,
       "magazine.capacity": 18,
       "magazine.magazines_from_supply": 6,
       "magazine.spare_magazines": 6,
-      "weapon.ergonomics": 50,
       "weapon.fire_rate": 300,
-      "weapon.recoil_climb_horizontal": 10,
-      "weapon.recoil_climb_vertical": 60,
-      "weapon.recoil_drift_vertical": 45,
-      "weapon.sway": 0.7,
-      "attachment.magazine.rifle_drake_short.ergonomics_modifier": 10,
-      "damage.status_1_strength": 6,
-      "damage.standard_damage": 180,
-      "weapon.recoil_drift_horizontal": 25
+      "damage.status_1_strength": 5,
+      "damage.standard_damage": 180
     },
     "R-6 Deadeye": {
       "damage.ap_direct": 4,
@@ -985,17 +727,9 @@
       "reload.duration": 1.6,
       "rounds.rounds_from_supply": 40,
       "rounds.spare_rounds": 40,
-      "weapon.fire_rate": 120,
-      "weapon.horizontal_spread": 2,
-      "weapon.recoil_climb_horizontal": 12,
-      "weapon.recoil_climb_vertical": 120,
-      "weapon.recoil_drift_horizontal": 30,
-      "weapon.recoil_drift_vertical": 90,
-      "weapon.sway": 0.7,
-      "weapon.vertical_spread": 2
+      "weapon.fire_rate": 120
     },
     "R-63 Diligence": {
-      "attachment.muzzle.9mm_muzzle_break.modifier.sway": 1,
       "damage.ap_direct": 3,
       "damage.ap_large": 3,
       "damage.ap_slight": 3,
@@ -1009,23 +743,9 @@
       "projectile.drag": 0.2,
       "projectile.velocity": 950,
       "weapon.capacity": 24,
-      "weapon.ergonomics": 60,
-      "weapon.fire_rate": 360,
-      "weapon.horizontal_spread": 0.1,
-      "weapon.recoil_climb_horizontal": 6,
-      "weapon.recoil_climb_vertical": 40,
-      "weapon.recoil_drift_horizontal": 15,
-      "weapon.recoil_drift_vertical": 30,
-      "weapon.sway": 0.6,
-      "weapon.vertical_spread": 0.1
+      "weapon.fire_rate": 360
     },
     "R-63CS Diligence Counter Sniper": {
-      "attachment.muzzle.9mm_muzzle_brake_custom_diligence_counter_sniper.modifier.sway": 1,
-      "attachment.underbarrel.angled_foregrip.modifier.sway": 0.8,
-      "attachment.underbarrel.angled_foregrip_with_laser.ergonomics_modifier": 5,
-      "attachment.underbarrel.angled_foregrip_with_laser.modifier.sway": 0.8,
-      "attachment.underbarrel.laser_sight_flashlight.ergonomics_modifier": 0,
-      "attachment.underbarrel.vertical_grip_flashlight.ergonomics_modifier": -5,
       "damage.ap_direct": 4,
       "damage.ap_large": 4,
       "damage.ap_slight": 4,
@@ -1037,17 +757,9 @@
       "projectile.drag": 0.2,
       "projectile.velocity": 950,
       "weapon.capacity": 12,
-      "weapon.ergonomics": 55,
-      "weapon.fire_rate": 300,
-      "weapon.horizontal_spread": 0.1,
-      "weapon.recoil_climb_horizontal": 8,
-      "weapon.recoil_drift_horizontal": 20,
-      "weapon.recoil_drift_vertical": 60,
-      "weapon.vertical_spread": 0.1,
-      "weapon.sway": 0.6
+      "weapon.fire_rate": 300
     },
     "R-72 Censor": {
-      "attachment.magazine.rifle_justice_extended.ergonomics_modifier": -10,
       "attachment.magazine.rifle_justice_extended.reload_duration": 3,
       "attachment.magazine.rifle_justice_extended.magazines_from_supply": 5,
       "attachment.magazine.rifle_justice_extended.spare_magazines": 5,
@@ -1058,61 +770,40 @@
       "damage.durable_damage": 105,
       "damage.push_force": 15,
       "damage.standard_damage": 210,
-      "attachment.magazine.rifle_justice_standard.ergonomics_modifier": 0,
       "magazine.magazines_from_supply": 8,
       "magazine.spare_magazines": 8,
       "magazine.starting_magazines": 5,
       "presentation.traits.1": 3085090887,
-      "projectile.velocity": 500,
-      "weapon.recoil_climb_horizontal": 6,
-      "weapon.recoil_climb_vertical": 32,
-      "weapon.recoil_drift_horizontal": 15,
-      "weapon.recoil_drift_vertical": 24,
-      "weapon.sway": 0.6
+      "projectile.velocity": 500
     },
     "R/40-K Hot-Shot Marksman Rifle": {
       "damage.standard_damage": 320,
       "projectile.velocity": 1300,
-      "weapon.ergonomics": 50,
-      "weapon.fire_rate": 300,
-      "weapon.sway": 0.7
-    },
-    "RL-77 Airburst Rocket Launcher": {
-      "weapon.sway": 0.9
+      "weapon.fire_rate": 300
     },
     "RS-422 Railgun": {
-      "charge.damage_multiplier_overcharge": 1.8,
-      "damage.primary.ap_direct": 6,
-      "damage.primary.ap_extreme": 6,
-      "damage.primary.ap_large": 6,
-      "damage.primary.ap_slight": 6,
+      "charge.damage_multiplier_overcharge": 1.75,
+      "damage.primary.ap_direct": 7,
+      "damage.primary.ap_extreme": 5,
+      "damage.primary.ap_large": 7,
+      "damage.primary.ap_slight": 7,
       "damage.primary.demolition": 20,
-      "damage.primary.durable_damage": 800,
+      "damage.primary.durable_damage": 720,
       "damage.primary.stagger": 40,
-      "damage.primary.standard_damage": 1000,
+      "damage.primary.standard_damage": 900,
+      "magazine.magazines_from_supply": 7,
+      "magazine.spare_magazines": 14,
+      "magazine.starting_magazines": 7,
       "projectile.primary.drag": 0.1,
       "reload.duration": 1.5,
-      "weapon.ergonomics": 40,
-      "weapon.recoil_climb_vertical": 80,
-      "weapon.recoil_drift_horizontal": 15,
-      "weapon.recoil_drift_vertical": 120,
-      "weapon.sway": 0.7,
-      "charge.penetration_multiplier_overcharge": 2
+      "charge.penetration_multiplier_overcharge": 1.75
     },
     "S-11 Speargun": {
       "damage.primary.durable_damage": 1000,
       "damage.primary.standard_damage": 1200,
       "projectile.primary.drag": 3,
       "projectile.primary.velocity": 100,
-      "weapon.ergonomics": 40,
-      "weapon.recoil_climb_horizontal": 10,
-      "weapon.recoil_climb_vertical": 50,
-      "weapon.recoil_drift_horizontal": 25,
-      "weapon.recoil_drift_vertical": 150,
-      "weapon.sway": 0.8,
-      "projectile.primary.lifetime": 2,
-      "weapon.horizontal_spread": 1,
-      "weapon.vertical_spread": 1
+      "projectile.primary.lifetime": 2
     },
     "SG-20 Halt": {
       "projectile.primary.pellet_count": 12,
@@ -1120,22 +811,15 @@
       "rounds.rounds_from_supply": 72,
       "rounds.spare_rounds": 72,
       "rounds.starting_rounds": 40,
-      "weapon.fire_rate": 90,
-      "weapon.recoil_climb_vertical": 160,
-      "weapon.sway": 0.8
+      "weapon.fire_rate": 90
     },
     "SG-22 Bushwhacker": {
       "reload.duration": 2,
       "rounds.rounds_from_supply": 48,
       "rounds.spare_rounds": 48,
-      "rounds.starting_rounds": 36,
-      "weapon.recoil_climb_vertical": 200,
-      "weapon.recoil_drift_horizontal": 30,
-      "weapon.recoil_drift_vertical": 80,
-      "weapon.sway": 0.9
+      "rounds.starting_rounds": 36
     },
     "SG-225 Breaker": {
-      "attachment.magazine.shotgun_12g_drum.ergonomics_modifier": -10,
       "attachment.magazine.shotgun_12g_drum.magazine_capacity": 26,
       "attachment.magazine.shotgun_12g_drum.magazines_from_supply": 6,
       "attachment.magazine.shotgun_12g_drum.spare_magazines": 6,
@@ -1151,10 +835,6 @@
       "magazine.spare_magazines": 8,
       "presentation.traits.1": 3085090887,
       "projectile.pellet_count": 12,
-      "weapon.recoil_climb_horizontal": 30,
-      "weapon.recoil_drift_horizontal": 20,
-      "weapon.recoil_drift_vertical": 40,
-      "weapon.sway": 0.8,
       "attachment.magazine.shotgun_12g_magazine_standard.magazine_capacity": 14,
       "attachment.magazine.shotgun_12g_magazine_standard.spare_magazines": 12,
       "attachment.magazine.shotgun_12g_magazine_standard.magazines_from_supply": 12,
@@ -1166,12 +846,6 @@
       "damage.status_1_strength": 1,
       "projectile.drag": 0.6,
       "projectile.pellet_count": 16,
-      "weapon.horizontal_spread": 200,
-      "weapon.recoil_climb_horizontal": 24,
-      "weapon.recoil_drift_horizontal": 16,
-      "weapon.recoil_drift_vertical": 32,
-      "weapon.vertical_spread": 200,
-      "weapon.sway": 0.8,
       "fire_mode.modes.1": 1,
       "projectile.penetration_slowdown": 0.25
     },
@@ -1180,7 +854,6 @@
       "attachment.magazine.shotgun_12g_magazine_extended_light.magazines_from_supply": 8,
       "attachment.magazine.shotgun_12g_magazine_extended_light.spare_magazines": 8,
       "attachment.magazine.shotgun_12g_magazine_extended_light.starting_magazines": 5,
-      "attachment.magazine.shotgun_12g_magazine_standard_light.ergonomics_modifier": 10,
       "attachment.magazine.shotgun_12g_magazine_standard_light.magazine_capacity": 14,
       "attachment.magazine.shotgun_12g_magazine_standard_light.magazines_from_supply": 12,
       "attachment.magazine.shotgun_12g_magazine_standard_light.spare_magazines": 12,
@@ -1192,11 +865,6 @@
       "projectile.drag": 0.6,
       "projectile.pellet_count": 40,
       "weapon.fire_rate": 300,
-      "weapon.recoil_climb_horizontal": 24,
-      "weapon.recoil_climb_vertical": 60,
-      "weapon.recoil_drift_horizontal": 16,
-      "weapon.recoil_drift_vertical": 32,
-      "weapon.sway": 0.8,
       "magazine.spare_magazines": 6,
       "magazine.magazines_from_supply": 6,
       "magazine.starting_magazines": 4,
@@ -1211,16 +879,9 @@
       "rounds.spare_rounds": 80,
       "rounds.starting_rounds": 48,
       "weapon.fire_rate": 90,
-      "weapon.horizontal_spread": 150,
-      "weapon.recoil_climb_vertical": 160,
-      "weapon.recoil_drift_horizontal": 32,
-      "weapon.recoil_drift_vertical": 32,
-      "weapon.vertical_spread": 120,
-      "weapon.sway": 0.8,
       "projectile.penetration_slowdown": 0.25
     },
     "SG-8 Punisher": {
-      "attachment.muzzle.10g_duckbill.modifier.sway": 1,
       "damage.durable_damage": 8,
       "damage.standard_damage": 32,
       "projectile.drag": 0.6,
@@ -1229,11 +890,7 @@
       "rounds.rounds_from_supply": 80,
       "rounds.spare_rounds": 80,
       "rounds.starting_rounds": 48,
-      "weapon.fire_rate": 90,
-      "weapon.recoil_climb_vertical": 160,
-      "weapon.recoil_drift_horizontal": 32,
-      "weapon.recoil_drift_vertical": 32,
-      "weapon.sway": 0.8
+      "weapon.fire_rate": 90
     },
     "SG-88 Break-Action Shotgun": {
       "damage.feed_primary.ap_direct": 4,
@@ -1244,14 +901,7 @@
       "damage.feed_primary.stagger": 40,
       "damage.feed_primary.standard_damage": 70,
       "projectile.feed_primary.pellet_count": 12,
-      "reload.duration": 1.8,
-      "weapon.ergonomics": 60,
-      "weapon.horizontal_spread": 120,
-      "weapon.recoil_climb_horizontal": 40,
-      "weapon.recoil_climb_vertical": 240,
-      "weapon.recoil_drift_horizontal": 60,
-      "weapon.recoil_drift_vertical": 120,
-      "weapon.vertical_spread": 120
+      "reload.duration": 1.8
     },
     "SG-8P Punisher Plasma": {
       "damage.ap_direct": 3,
@@ -1261,8 +911,7 @@
       "damage.standard_damage": 75,
       "explosion.primary.impact.damage.demolition": 20,
       "explosion.primary.impact.inner_radius": 2.5,
-      "weapon.fire_rate": 90,
-      "weapon.sway": 0.8
+      "weapon.fire_rate": 90
     },
     "SG-8S Slugger": {
       "damage.demolition": 20,
@@ -1274,8 +923,7 @@
       "rounds.rounds_from_supply": 80,
       "rounds.spare_rounds": 80,
       "rounds.starting_rounds": 48,
-      "weapon.fire_rate": 90,
-      "weapon.sway": 0.8
+      "weapon.fire_rate": 90
     },
     "SG-97 Sweeper": {
       "damage.stagger": 25,
@@ -1283,11 +931,7 @@
       "reload.duration": 1.6,
       "rounds.rounds_from_supply": 84,
       "rounds.spare_rounds": 84,
-      "rounds.starting_rounds": 49,
-      "weapon.horizontal_spread": 105,
-      "weapon.recoil_climb_horizontal": 36,
-      "weapon.recoil_drift_horizontal": 24,
-      "weapon.sway": 0.7
+      "rounds.starting_rounds": 49
     },
     "SMG-203 Gallant": {
       "attachment.magazine.smg_9x20mm_top_mounted_extended_solvent.magazines_from_supply": 7,
@@ -1301,33 +945,21 @@
       "magazine.spare_magazines": 10,
       "magazine.starting_magazines": 6,
       "projectile.drag": 0.5,
-      "weapon.sway": 0.7,
-      "attachment.magazine.smg_9x20mm_top_mounted_extended_solvent.ergonomics_modifier": -10,
-      "weapon.horizontal_spread": 4,
-      "weapon.vertical_spread": 4
+      "weapon.fire_rate": 1080
     },
     "SMG-32 Reprimand": {
-      "attachment.muzzle.12mm_compensator.modifier.sway": 1,
-      "attachment.muzzle.12mm_flash_hider.ergonomics_modifier": -5,
-      "attachment.muzzle.12mm_flash_hider.modifier.sway": 1,
-      "attachment.muzzle.12mm_muzzle_break.modifier.sway": 1,
-      "damage.durable_damage": 60,
+      "damage.durable_damage": 50,
       "damage.stagger": 20,
-      "damage.standard_damage": 180,
+      "damage.standard_damage": 150,
       "magazine.magazines_from_supply": 10,
       "magazine.spare_magazines": 10,
       "projectile.drag": 0.7,
       "projectile.velocity": 450,
       "reload.duration": 2.5,
       "weapon.capacity": 36,
-      "weapon.ergonomics": 70,
       "weapon.fire_rate": 480,
-      "weapon.recoil_climb_horizontal": 10,
-      "weapon.recoil_climb_vertical": 56,
-      "weapon.sway": 0.6,
       "damage.push_force": 15,
-      "weapon.horizontal_spread": 4,
-      "weapon.vertical_spread": 4
+      "magazine.starting_magazines": 6
     },
     "SMG-37 Defender": {
       "attachment.magazine.smg_12x25mm_drum.magazine_capacity": 48,
@@ -1340,21 +972,17 @@
       "attachment.magazine.smg_12x25mm_standard.reload_duration": 2,
       "attachment.magazine.smg_12x25mm_standard.spare_magazines": 15,
       "attachment.magazine.smg_12x25mm_standard.starting_magazines": 8,
-      "damage.durable_damage": 60,
+      "damage.durable_damage": 55,
       "damage.stagger": 20,
-      "damage.standard_damage": 180,
+      "damage.standard_damage": 165,
       "magazine.capacity": 36,
       "projectile.drag": 0.8,
       "projectile.velocity": 375,
-      "weapon.recoil_climb_horizontal": 8,
-      "weapon.recoil_climb_vertical": 30,
-      "weapon.recoil_drift_horizontal": 20,
-      "weapon.recoil_drift_vertical": 24,
-      "weapon.sway": 0.7,
-      "attachment.magazine.smg_12x25mm_drum.ergonomics_modifier": -10,
-      "weapon.fire_rate": 560,
+      "weapon.fire_rate": 540,
       "magazine.spare_magazines": 10,
-      "magazine.magazines_from_supply": 10
+      "magazine.magazines_from_supply": 10,
+      "attachment.magazine.smg_12x25mm_drum.starting_magazines": 4,
+      "magazine.starting_magazines": 6
     },
     "SMG-72 Pummeler": {
       "attachment.magazine.smg_12x25mm_drum_pummeler.magazine_capacity": 48,
@@ -1367,21 +995,17 @@
       "attachment.magazine.smg_12x25mm_standard_pummeler.reload_duration": 2,
       "attachment.magazine.smg_12x25mm_standard_pummeler.spare_magazines": 15,
       "attachment.magazine.smg_12x25mm_standard_pummeler.starting_magazines": 8,
-      "damage.durable_damage": 55,
+      "damage.durable_damage": 50,
       "damage.stagger": 20,
-      "damage.standard_damage": 165,
+      "damage.standard_damage": 150,
       "magazine.capacity": 36,
       "projectile.drag": 0.9,
       "projectile.velocity": 340,
-      "weapon.recoil_climb_horizontal": 10,
-      "weapon.recoil_climb_vertical": 40,
-      "weapon.recoil_drift_horizontal": 25,
-      "weapon.recoil_drift_vertical": 32,
-      "weapon.sway": 0.7,
-      "attachment.magazine.smg_12x25mm_drum_pummeler.ergonomics_modifier": -10,
       "weapon.fire_rate": 480,
       "magazine.spare_magazines": 10,
-      "magazine.magazines_from_supply": 10
+      "magazine.magazines_from_supply": 10,
+      "attachment.magazine.smg_12x25mm_drum_pummeler.starting_magazines": 4,
+      "magazine.starting_magazines": 6
     },
     "SMG/FLAM-34 Stoker": {
       "attachment.magazine.smg_flamer_drum_magazine.magazine_capacity": 48,
@@ -1393,21 +1017,16 @@
       "attachment.magazine.smg_flamer_standard_magazine.magazines_from_supply": 11,
       "attachment.magazine.smg_flamer_standard_magazine.reload_duration": 2.1,
       "attachment.magazine.smg_flamer_standard_magazine.spare_magazines": 11,
-      "damage.durable_damage": 60,
+      "damage.durable_damage": 55,
       "damage.stagger": 20,
-      "damage.standard_damage": 180,
+      "damage.standard_damage": 165,
       "magazine.capacity": 36,
       "magazine.magazines_from_supply": 7,
       "magazine.spare_magazines": 7,
       "magazine.starting_magazines": 5,
       "projectile.drag": 0.9,
       "projectile.velocity": 330,
-      "weapon.sway": 0.8,
-      "attachment.magazine.smg_flamer_drum_magazine.ergonomics_modifier": -20,
-      "attachment.magazine.smg_flamer_extended_magazine.ergonomics_modifier": -10,
-      "weapon.ergonomics": 70,
-      "weapon.recoil_climb_vertical": 20,
-      "weapon.recoil_drift_vertical": 6
+      "weapon.fire_rate": 480
     },
     "SMG/FLAM-34 Stoker / underbarrel": {
       "damage.durable_damage": 3,
@@ -1424,18 +1043,14 @@
       "magazine.magazines_from_supply": 8,
       "magazine.spare_magazines": 8,
       "magazine.starting_magazines": 5,
-      "reload.duration": 3.2,
-      "weapon.recoil_climb_horizontal": 4,
-      "weapon.sway": 0.6
+      "reload.duration": 3.2
     },
     "StA-X3 W.A.S.P. Launcher": {
       "explosion.primary_impact.damage.ap_direct": 4,
       "explosion.primary_impact.damage.ap_extreme": 3,
       "explosion.primary_impact.damage.ap_large": 4,
       "explosion.primary_impact.damage.ap_slight": 4,
-      "weapon.capacity": 9,
-      "weapon.ergonomics": 30,
-      "weapon.sway": 0.9
+      "weapon.capacity": 9
     },
     "TX-41 Sterilizer": {
       "damage.primary.durable_damage": 3,
@@ -1445,9 +1060,7 @@
       "damage.primary.status_2_strength": 3,
       "magazine.spare_magazines": 5,
       "weapon.capacity": 150,
-      "weapon.ergonomics": 30,
       "damage.primary.status_3_type": 55,
-      "weapon.sway": 0.9,
       "damage.primary.status_3_strength": 10
     },
     "VG-70 Variable": {
@@ -1457,14 +1070,8 @@
       "magazine.spare_magazines": 9,
       "projectile.velocity": 620,
       "reload.duration": 2.6,
-      "weapon.ergonomics": 50,
       "weapon.fire_rate": 600,
-      "weapon.recoil_drift_horizontal": 10,
-      "damage.durable_damage": 30,
-      "weapon.sway": 0.8
-    },
-    "P-11 Stim Pistol": {
-      "weapon.sway": 0.6
+      "damage.durable_damage": 30
     },
     "AR-11 Arbitrator": {
       "damage.durable_damage": 30,
@@ -1474,24 +1081,14 @@
       "projectile.velocity": 620,
       "reload.duration": 2,
       "weapon.capacity": 48,
-      "weapon.ergonomics": 50,
-      "weapon.fire_rate": 1000,
-      "weapon.recoil_climb_horizontal": 4,
-      "weapon.sway": 0.8,
-      "attachment.muzzle.5_5mm_muzzle_break.modifier.sway": 1
+      "weapon.fire_rate": 1000
     },
     "AR-11 Arbitrator / underbarrel": {
       "rounds.rounds_from_supply": 28,
       "rounds.spare_rounds": 28,
       "rounds.starting_rounds": 16,
       "damage.stagger": 35,
-      "projectile.pellet_count": 12,
-      "weapon.ergonomics": 50,
-      "weapon.horizontal_spread": 130,
-      "weapon.recoil_climb_horizontal": 40,
-      "weapon.recoil_climb_vertical": 150,
-      "weapon.recoil_drift_horizontal": 40,
-      "weapon.sway": 0.9
+      "projectile.pellet_count": 12
     }
   },
   "backpacks": {
@@ -1807,8 +1404,11 @@
       "orbital.shells_per_salvo": 2
     },
     "Orbital EMS Strike": {
-      "explosion.outer_radius": 24,
-      "explosion.shockwave_radius": 25,
+      "explosion.outer_radius": 18,
+      "explosion.shockwave_radius": 20,
+      "orbital.scatter": 7,
+      "orbital.shell_interval": 0.25,
+      "orbital.shells_per_salvo": 3,
       "stratagem.cooldown": 50
     },
     "Orbital Gas Strike": {
@@ -1897,8 +1497,8 @@
     },
     "G-109 Urchin": {
       "explosion.damage.stagger": 20,
-      "explosion.outer_radius": 10,
-      "explosion.shockwave_radius": 12,
+      "explosion.outer_radius": 7,
+      "explosion.shockwave_radius": 8,
       "explosion.damage.status_2_type": 52,
       "explosion.damage.status_2_strength": 25
     },

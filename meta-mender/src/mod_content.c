@@ -14,6 +14,18 @@
  * (set_live): HellForge keeps it for the session and renews it when the game reloads its data. F8's own saved values for
  * the same fields, if any, sit above these (an editor's live edit outranks a code mod's). Nothing is written to any
  * file. Every value that cannot be applied is named in this mod's log with the reason. */
+
+/* Which parts of this file the mod built from it uses. Meta Mender uses all of it. Gunplay Governor carries a copy of this file with
+ * all three switches at 0: it applies the stat rows only. */
+#ifndef MOD_CONTENT_TEXT_SWEEP
+#define MOD_CONTENT_TEXT_SWEEP 1 /* the AR-23L Liberator Legacy's description text (its burst fire mode) */
+#endif
+#ifndef MOD_CONTENT_COPIES
+#define MOD_CONTENT_COPIES 1 /* the G-23 Stun -> G-109 Urchin status copy */
+#endif
+#ifndef MOD_CONTENT_FALCHION_HEAT
+#define MOD_CONTENT_FALCHION_HEAT 1 /* the LAS-23 Falchion's heat per shot (the Laser Bushwhacker's own heat per shot variable) */
+#endif
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -173,140 +185,11 @@ static int Pointed(const PageRow* row, const Remap* r, uint64_t* ref)
 
 typedef struct { int applied, refused, missing, waiting; } Tally;
 
-/* ---- direct writes: the workaround for HellForge 0.3.0-beta ----------------------------------------------------------
- * 0.3.0-beta refuses live edits (F8's and mods') of a mod weapon's own_all records unless its mod named that component in
- * the weapon's definition (fixed on HellForge's dev branch, cc17276). Beelzebub's ARC-11, B/TX-80 and GL-14 are own_all
- * copies, so their handling, rounds and reload refuse. For those components this writes the copy's own record itself,
- * found the way HellForge's registry finds it (the table the game reads, its hashed index rows), and only when the copy's
- * index row names a record other than its base's (so the vanilla weapon is never touched). Checked every second, so a
- * reload of the entity data (HellForge makes the copies again) is written again. Once HellForge takes the edit itself,
- * set_live succeeds and nothing is queued here. */
-#define STATE_GLOBAL 0x346BF98u /* game.dll: the entity state pointer */
-#define TABLES 0xF12478u        /* state: the component table pointers */
-typedef struct { const char* name; uint32_t index, slots, stride; } DirectComponent;
-static const DirectComponent kDirect[] = { /* component_sizes.h / registry.c kSlots, build 25480438 */
-    {"WeaponDataComponentData", 236, 730, 1232},
-    {"WeaponReloadComponentData", 113, 498, 80},
-    {"WeaponRoundsComponentData", 117, 50, 136},
-    {"LoadoutEntryComponentData", 29, 386, 32}, /* the armory's entry: HellForge refuses a mod weapon's, so the Legacy's is written here */
-};
-typedef struct { const DirectComponent* c; uint64_t entity, base; uint16_t offset; uint8_t type; uint32_t bytes; char what[96]; int written; } Direct;
-#define MAX_DIRECT 64
-static Direct g_direct[MAX_DIRECT];
-static int g_directCount, g_directLogged;
-static float g_directWait;
-static uintptr_t g_game;
-
-static int Peek(uintptr_t at, void* out, size_t size) { return at != 0 && g_hf->read(at, out, size) == 0; }
-
-/* The record table c's index row for `entity` names (in the table the game reads now), or 0; *record its number. */
-static uintptr_t RecordAt(const DirectComponent* c, uint64_t entity, uint32_t* record)
-{
-    uintptr_t state = 0, table = 0;
-    if (!g_game) g_game = g_hf->module_base("game.dll", NULL);
-    if (!Peek(g_game + STATE_GLOBAL, &state, 8) || !Peek(state + TABLES + 8u * c->index, &table, 8) || !table) return 0;
-    uint32_t at = (uint32_t)(entity % c->slots);
-    for (uint32_t i = 0; i < c->slots; i++)
-    {
-        uint8_t row[16];
-        if (!Peek(table + (uintptr_t)at * 16u, row, 16)) return 0;
-        uint64_t key;
-        memcpy(&key, row, 8);
-        if (key == entity) { memcpy(record, row + 8, 4); return table + (uintptr_t)c->slots * 16u + (uintptr_t)*record * c->stride; }
-        if (key == 0) return 0;
-        at = at + 1 == c->slots ? 0 : at + 1;
-    }
-    return 0;
-}
-
-/* Queues a direct write for a refused edit of a mod entity's record in one of kDirect's components: 1 when queued. */
-static int QueueDirect(const PageRow* row, uint64_t ref, double value, const char* where, const char* key)
-{
-    if (ref == row->ref || g_directCount >= MAX_DIRECT) return 0; /* only a mod's copy, never the page's own entity */
-    for (size_t i = 0; i < sizeof kDirect / sizeof kDirect[0]; i++)
-    {
-        if (strcmp(kDirect[i].name, row->component)) continue;
-        if (row->type != HF_TYPE_F32 && row->type != HF_TYPE_U32 && row->type != HF_TYPE_I32) return 0;
-        if (row->offset + 4u > kDirect[i].stride) return 0;
-        Direct* d = &g_direct[g_directCount++];
-        memset(d, 0, sizeof *d);
-        d->c = &kDirect[i]; d->entity = ref; d->base = row->ref; d->offset = row->offset; d->type = row->type;
-        if (row->type == HF_TYPE_F32) { float f = (float)value; memcpy(&d->bytes, &f, 4); }
-        else if (row->type == HF_TYPE_I32) { int32_t s = (int32_t)value; memcpy(&d->bytes, &s, 4); }
-        else d->bytes = (uint32_t)value;
-        snprintf(d->what, sizeof d->what, "%s %s = %g", where, key, value);
-        return 1;
-    }
-    return 0;
-}
-
-/* Whether `record` of c's table is named by exactly one index row (a record of its own, not one the vanilla weapon shares). */
-static int OnlyOwner(const DirectComponent* c, uint32_t record)
-{
-    uintptr_t state = 0, table = 0;
-    if (!Peek(g_game + STATE_GLOBAL, &state, 8) || !Peek(state + TABLES + 8u * c->index, &table, 8) || !table) return 0;
-    int owners = 0;
-    for (uint32_t i = 0; i < c->slots; i++)
-    {
-        uint8_t row[16];
-        uint64_t key;
-        uint32_t r;
-        if (!Peek(table + (uintptr_t)i * 16u, row, 16)) return 0;
-        memcpy(&key, row, 8); memcpy(&r, row + 8, 4);
-        if (key != 0 && r == record) owners++;
-    }
-    return owners == 1;
-}
-
-/* Queues a direct write of `value` at `offset` of the mod weapon's own record in c: 1 when queued. */
-static int QueueOwn(const char* component, uint64_t entity, uint16_t offset, uint32_t value, const char* what)
-{
-    if (g_directCount >= MAX_DIRECT) return 0;
-    for (size_t i = 0; i < sizeof kDirect / sizeof kDirect[0]; i++)
-    {
-        if (strcmp(kDirect[i].name, component)) continue;
-        Direct* d = &g_direct[g_directCount++];
-        memset(d, 0, sizeof *d);
-        d->c = &kDirect[i]; d->entity = entity; d->base = 0; d->offset = offset; d->type = HF_TYPE_U32; d->bytes = value;
-        snprintf(d->what, sizeof d->what, "%s", what);
-        return 1;
-    }
-    return 0;
-}
-
-/* Writes each queued value where the record does not hold it yet. */
-static void DirectTick(void)
-{
-    int wrote = 0, unsafe = 0, missing = 0;
-    for (int i = 0; i < g_directCount; i++)
-    {
-        Direct* d = &g_direct[i];
-        uint32_t mine = 0, theirs = 0, now = 0;
-        uintptr_t record = RecordAt(d->c, d->entity, &mine);
-        if (!record) { missing++; continue; }
-        if (d->base ? (!RecordAt(d->c, d->base, &theirs) || theirs == mine) : !OnlyOwner(d->c, mine)) { unsafe++; continue; } /* shared with the vanilla weapon */
-        if (!Peek(record + d->offset, &now, 4)) { missing++; continue; }
-        if (now == d->bytes) continue;
-        if (g_hf->write(record + d->offset, &d->bytes, 4) != 0) { missing++; continue; }
-        if (!d->written) LOG("mod content: %s written directly (HellForge refuses live edits of this record): %08x -> %08x", d->what, now, d->bytes);
-        d->written++;
-        wrote++;
-    }
-    if (!g_directLogged && (unsafe || missing))
-    {
-        LOG("mod content: %d direct write(s) waiting: %d record(s) not found yet, %d shared with the vanilla weapon (left alone)", unsafe + missing,
-            missing, unsafe);
-        g_directLogged = 1;
-    }
-    (void)wrote;
-}
-
 static int Write(const PageRow* row, uint64_t ref, double value, const char* where, const char* key)
 {
     HfField field = {row->component, LAYOUT, row->offset, (uint16_t)(row->type == HF_TYPE_U8 ? 1 : 4), row->type, 0};
     HfValue v = {row->type, row->unlimited && value == -1 ? 4294967295.0 : value, 0};
     if (g_hf->set_live(g_mod, ref, &field, &v, row->shared ? HF_LIVE_SHARED : 0)) return 1;
-    if (QueueDirect(row, ref, value, where, key)) return 1;
     LOG("mod content: %s %s = %g refused (%s)", where, key, value, g_hf->last_log(g_mod));
     return 0;
 }
@@ -441,11 +324,21 @@ static const LegacyRow kLegacy[] = {
  * lasers: when one is not installed its values are skipped with one log line. */
 #define LASER_BUSHWHACKER_CATEGORY "mod:giblett/laser_bushwhacker/laser_bushwhacker"
 #define LASER_DMR_CATEGORY "mod:giblett/laser_dmr/laser_dmr"
+/* The HELLDIVERS X DUNE warbond's CE-96 Lasgun (local.dune-weapons-backport, resource name dune/lasgun) is a beam weapon of the same
+ * kind, so it takes the same route: its own WeaponData record for handling, and the damage row that mod names dune/row/2/535
+ * (its beam dune/row/4/10 fires it) for damage. Skipped with one log line when that mod is not installed. */
+#define DUNE_LASGUN_CATEGORY "mod:dune/lasgun"
 typedef struct { const char* key; const char* component; uint16_t offset; uint8_t type; uint8_t damage; } BeamRow;
 static const BeamRow kBeamRows[] = {
     {"weapon.horizontal_spread", "WeaponDataComponentData", 0x54, HF_TYPE_F32, 0},
     {"weapon.vertical_spread", "WeaponDataComponentData", 0x58, HF_TYPE_F32, 0},
     {"weapon.sway", "WeaponDataComponentData", 0x68, HF_TYPE_F32, 0},
+    {"weapon.recoil_climb_horizontal", "WeaponDataComponentData", 0x1C, HF_TYPE_F32, 0},
+    {"weapon.recoil_climb_vertical", "WeaponDataComponentData", 0x20, HF_TYPE_F32, 0},
+    {"weapon.recoil_drift_horizontal", "WeaponDataComponentData", 0x00, HF_TYPE_F32, 0},
+    {"weapon.recoil_drift_vertical", "WeaponDataComponentData", 0x04, HF_TYPE_F32, 0},
+    /* the Laser Bushwhacker's cooling: it sets it once, in its own heat record (+0x80), and nothing rewrites it, unlike its heat per shot */
+    {"heat.cool_per_second", "WeaponHeatComponentData", 0x80, HF_TYPE_F32, 0},
     {"beam.damage.damage.standard_damage", "DamageInfo", 0x04, HF_TYPE_I32, 1},
     {"beam.damage.damage.durable_damage", "DamageInfo", 0x08, HF_TYPE_I32, 1},
     {"beam.damage.damage.stagger", "DamageInfo", 0x20, HF_TYPE_U32, 1},
@@ -456,7 +349,123 @@ typedef struct { const char* unit; const char* damage[3]; } BeamDamageNames;
 static const BeamDamageNames kBeamDamage[] = {
     {"giblett/laser_bushwhacker/laser_bushwhacker", {"giblett/laser_bushwhacker/beam_damage", "giblett/laser_bushwhacker/single_damage", NULL}},
     {"giblett/laser_dmr/laser_dmr", {"giblett/laser_dmr/beam_damage", NULL, NULL}},
+    {"dune/lasgun", {"dune/row/2/535", NULL, NULL}},
 };
+
+#if MOD_CONTENT_FALCHION_HEAT
+/* ---- LAS-23 Falchion heat per shot -----------------------------------------------------------------------------------
+ * "heat.heat_per_shot" in the Laser Bushwhacker's category. The weapon's heat record is not edited: the Laser Bushwhacker keeps
+ * its own heat per shot (heat_per_shot in laser-bushwhacker.ini, 15) in a variable of its own and writes that into +0x74 of the
+ * held Falchion's heat record every time the game asks for the record. An edit of the record is put back at once, and a hook that
+ * writes the record after it makes two writes on every call of a function the game's cooling step runs through; the first build of
+ * this mod did that and the Falchion stopped cooling down. So the record and the game's functions are left alone, and the one
+ * place the number comes from is changed instead: the variable, once. The Laser Bushwhacker then writes the new value itself.
+ * The variable sits in that mod's data right before the focused shot's heat (the capacity x 1.05), so it is found as that pair of
+ * floats (the Falchion's current heat per shot, then its capacity x 1.05) in the Laser Bushwhacker's module; if the pair is not
+ * there exactly once, nothing is written. Looked at every HEAT_CHECK_SECONDS and written again if the Laser Bushwhacker put its
+ * own value back (it sets the weapon up again when the game reloads its data). */
+#define HEAT_CAPACITY_OFFSET 0x60u
+#define HEAT_SHOT_OFFSET 0x74u
+#define HEAT_MODULE "laser_bushwhacker.dll"
+#define HEAT_CHECK_SECONDS 3.0f
+#define HEAT_CHUNK 65536u
+#define HEAT_TRIES 40 /* tries to find it after the Laser Bushwhacker; about two minutes */
+static uintptr_t g_heatVar;       /* the Laser Bushwhacker's heat per shot variable; 0 until found */
+static float g_heatWanted, g_heatFocus, g_heatWait;
+static HfRef g_heatEntity;        /* the Falchion's entity */
+static int g_heatPending, g_heatTries, g_heatFixes, g_heatLogged;
+static char g_heatUnit[96];
+
+static int NearFloat(float a, float b) { float d = a - b; return d > -0.001f && d < 0.001f; }
+
+/* The module's image searched for the aligned pair (shot, focus): the number of places that hold it; the first in *at. */
+static int HeatFind(uintptr_t base, size_t size, float shot, float focus, uintptr_t* at)
+{
+    static unsigned char buf[HEAT_CHUNK + 8];
+    int hits = 0;
+    for (size_t off = 0; off < size; off += HEAT_CHUNK)
+    {
+        size_t n = size - off < HEAT_CHUNK + 8 ? size - off : HEAT_CHUNK + 8;
+        if (g_hf->read(base + off, buf, n) != 0) continue; /* a page that cannot be read holds no variable */
+        for (size_t i = 0; i < HEAT_CHUNK && i + 8 <= n; i += 4)
+        {
+            float a, b;
+            memcpy(&a, buf + i, 4);
+            memcpy(&b, buf + i + 4, 4);
+            if (NearFloat(a, shot) && NearFloat(b, focus)) { if (!hits) *at = base + off + i; hits++; }
+        }
+    }
+    return hits;
+}
+
+/* One try at finding the variable and setting it: 1 done, 0 not yet (the Laser Bushwhacker may not have set itself up), -1 never. */
+static int HeatTry(int first)
+{
+    HfField shotField = {"WeaponHeatComponentData", LAYOUT, HEAT_SHOT_OFFSET, 4, HF_TYPE_F32, 0};
+    HfField capField = {"WeaponHeatComponentData", LAYOUT, HEAT_CAPACITY_OFFSET, 4, HF_TYPE_F32, 0};
+    HfLiveValue shot, cap;
+    if (!g_hf->get_live(g_mod, g_heatEntity, &shotField, &shot) || !g_hf->get_live(g_mod, g_heatEntity, &capField, &cap))
+    { if (first) LOG("mod content: %s heat.heat_per_shot: the Falchion's heat record is not readable yet; trying again", g_heatUnit); return 0; }
+    float now = (float)shot.now.number, focus = (float)cap.now.number * 1.05f;
+    size_t size = 0;
+    uintptr_t base = g_hf->module_base(HEAT_MODULE, &size), at = 0;
+    if (!base || !size)
+    { if (first) LOG("mod content: %s heat.heat_per_shot: %s is not loaded (yet); trying again", g_heatUnit, HEAT_MODULE); return 0; }
+    int hits = HeatFind(base, size, now, focus, &at);
+    if (hits == 0)
+    { if (first) LOG("mod content: %s heat.heat_per_shot: the Laser Bushwhacker's heat per shot (%g, then %g) is not in its module yet; trying again", g_heatUnit, (double)now, (double)focus); return 0; }
+    if (hits > 1)
+    {
+        LOG("mod content: %s heat.heat_per_shot skipped: the Laser Bushwhacker's heat per shot (%g, then %g) was found in %d places in its module, not one; "
+            "nothing written (a Laser Bushwhacker other than 0.7.0?)", g_heatUnit, (double)now, (double)focus, hits);
+        return -1;
+    }
+    g_heatFocus = focus;
+    if (g_hf->write(at, &g_heatWanted, 4) != 0)
+    { LOG("mod content: %s heat.heat_per_shot skipped: writing the Laser Bushwhacker's variable (%s + 0x%llx) was refused (%s)", g_heatUnit, HEAT_MODULE,
+          (unsigned long long)(at - base), g_hf->last_log(g_mod)); return -1; }
+    g_heatVar = at;
+    g_heatWait = HEAT_CHECK_SECONDS;
+    LOG("mod content: %s heat.heat_per_shot = %g (the Laser Bushwhacker's own value, %g before: %s + 0x%llx; its heat record and the game's functions are not touched; "
+        "single shot only)", g_heatUnit, (double)g_heatWanted, (double)now, HEAT_MODULE, (unsigned long long)(at - base));
+    return 1;
+}
+
+static void FalchionHeat(const char* unit, uint64_t entity, double value, Tally* t)
+{
+    if (value < 0.0 || value > 1000.0) { LOG("mod content: %s heat.heat_per_shot = %g is not a heat; skipped", unit, value); t->missing++; return; }
+    if (g_heatVar || g_heatPending) return; /* in already, or on its way */
+    snprintf(g_heatUnit, sizeof g_heatUnit, "%s", unit);
+    g_heatWanted = (float)value;
+    g_heatEntity = entity;
+    int r = HeatTry(1);
+    if (r == 1) t->applied++;
+    else if (r < 0) t->refused++;
+    else { g_heatPending = 1; g_heatTries = 1; g_heatWait = HEAT_CHECK_SECONDS; }
+}
+
+static void FalchionHeatTick(float dt)
+{
+    if (!g_heatVar && !g_heatPending) return;
+    g_heatWait -= dt;
+    if (g_heatWait > 0.0f) return;
+    g_heatWait = HEAT_CHECK_SECONDS;
+    if (g_heatPending)
+    {
+        int r = HeatTry(0);
+        if (r != 0) g_heatPending = 0;
+        else if (++g_heatTries > HEAT_TRIES)
+        { g_heatPending = 0; LOG("mod content: %s heat.heat_per_shot skipped: the Laser Bushwhacker's heat per shot was not found in %d tries; nothing written", g_heatUnit, HEAT_TRIES); }
+        return;
+    }
+    float var = 0.0f, next = 0.0f;
+    if (g_hf->read(g_heatVar, &var, 4) != 0 || g_hf->read(g_heatVar + 4, &next, 4) != 0) return;
+    if (var == g_heatWanted || !NearFloat(next, g_heatFocus)) return; /* in place, or no longer the variable it was */
+    if (g_hf->write(g_heatVar, &g_heatWanted, 4) != 0) return;
+    g_heatFixes++;
+    if (!g_heatLogged) { g_heatLogged = 1; LOG("mod content: the Laser Bushwhacker's heat per shot was back at %g; set to %g again", (double)var, (double)g_heatWanted); }
+}
+#endif
 
 static void ApplyBeamWeapon(const char* unit, const cJSON* values, int final, Tally* t)
 {
@@ -488,6 +497,9 @@ static void ApplyBeamWeapon(const char* unit, const cJSON* values, int final, Ta
     const cJSON* v;
     cJSON_ArrayForEach(v, values)
     {
+#if MOD_CONTENT_FALCHION_HEAT
+        if (cJSON_IsNumber(v) && !strcmp(unit, &LASER_BUSHWHACKER_CATEGORY[4]) && !strcmp(v->string, "heat.heat_per_shot")) { FalchionHeat(unit, entity, v->valuedouble, t); continue; }
+#endif
         const BeamRow* use = NULL;
         for (size_t i = 0; i < sizeof kBeamRows / sizeof kBeamRows[0]; i++) if (!strcmp(kBeamRows[i].key, v->string)) use = &kBeamRows[i];
         if (!use || !cJSON_IsNumber(v)) { LOG("mod content: %s has no field %s; skipped", unit, v->string); t->missing++; continue; }
@@ -549,11 +561,6 @@ static void ApplyLegacy(const char* target, const cJSON* values, int final, Tall
         { HfLiveValue before; if (g_hf->get_live(g_mod, entity, &field, &before)) LOG("mod content: Legacy first fire mode was %g, setting %g (burst replaces auto)", before.now.number, value); }
         HfValue hv = {use->type, value, 0};
         if (g_hf->set_live(g_mod, target_entity, &field, &hv, use->kind ? HF_LIVE_SHARED : 0)) { t->applied++; LOG("mod content: Legacy %s = %g", use->key, value); }
-        else if (!use->kind && !strcmp(use->component, "LoadoutEntryComponentData") && QueueOwn(use->component, entity, use->offset, (uint32_t)value, "Legacy armory entry (set_live refused)"))
-        {
-            /* HellForge refuses a mod weapon's armory entry, so it is written to the entry's own record here; checked every second */
-            t->applied++; LOG("mod content: Legacy %s = %g refused by HellForge (%s); written directly to its own armory record", use->key, value, g_hf->last_log(g_mod));
-        }
         else { t->refused++; LOG("mod content: Legacy %s = %g refused (%s)", use->key, value, g_hf->last_log(g_mod)); }
     }
     TextStart();
@@ -580,7 +587,7 @@ static float g_textWait;
 
 static void TextStart(void)
 {
-    if (g_textState) return;
+    if (!MOD_CONTENT_TEXT_SWEEP || g_textState) return;
     snprintf(g_oldU8, sizeof g_oldU8, "%s", LEGACY_OLD_TEXT);
     snprintf(g_newU8, sizeof g_newU8, "%s", LEGACY_NEW_TEXT);
     g_lenU8 = strlen(g_oldU8);
@@ -674,6 +681,7 @@ static const Copy kCopies[] = {
 
 static void ApplyCopies(int final, Tally* t)
 {
+    if (!MOD_CONTENT_COPIES) return;
     for (size_t i = 0; i < sizeof kCopies / sizeof kCopies[0]; i++)
     {
         const Copy* c = &kCopies[i];
@@ -707,62 +715,12 @@ static Tally Pass(int final)
             if (!cJSON_IsObject(target)) continue;
             if (!strcmp(category->string, "mod:giblett.scope-of-authority")) ApplyWeapon(category->string, target->string, target, final, &t);
             else if (!strcmp(category->string, LEGACY_CATEGORY)) ApplyLegacy(target->string, target, final, &t);
-            else if (!strcmp(category->string, LASER_BUSHWHACKER_CATEGORY) || !strcmp(category->string, LASER_DMR_CATEGORY)) ApplyBeamWeapon(category->string + 4, target, final, &t);
+            else if (!strcmp(category->string, LASER_BUSHWHACKER_CATEGORY) || !strcmp(category->string, LASER_DMR_CATEGORY) ||
+                     !strcmp(category->string, DUNE_LASGUN_CATEGORY)) ApplyBeamWeapon(category->string + 4, target, final, &t);
             else ApplyStratagem(category->string + 4, target, final, &t);
         }
     }
     return t;
-}
-
-/* ---- R-40 Sightliner's third-person reticle ------------------------------------------------------------------------
- * Scope of Authority writes its own reticle for the Sightliner (and the rest of its weapon values) after the game has logged
- * in, a few seconds after this mod's values go in; where it finds the template's value (4, the assault rifle reticle) it
- * cannot tell this mod's 4 from an untouched one and sets 3 (no reticle). So this mod looks at the field every
- * RETICLE_CHECK_SECONDS for RETICLE_WATCH_SECONDS and writes its own value again where the record holds another. Only the
- * reticle is watched. */
-#define SIGHTLINER_ENTITY 0x41F2DEF484634B59ULL
-#define RETICLE_OFFSET 400u
-#define RETICLE_CHECK_SECONDS 10.0f
-#define RETICLE_WATCH_SECONDS 120.0f
-static int g_reticleWatch, g_reticleFixes;
-static uint32_t g_reticleWant;
-static float g_reticleLeft, g_reticleNext;
-
-static void ReticleStart(void)
-{
-    const cJSON* cat = g_values ? cJSON_GetObjectItemCaseSensitive(g_values, "mod:giblett.scope-of-authority") : NULL;
-    const cJSON* weapon = cat ? cJSON_GetObjectItemCaseSensitive(cat, "R-40 Sightliner") : NULL;
-    const cJSON* v = weapon ? cJSON_GetObjectItemCaseSensitive(weapon, "weapon.third_person_reticle") : NULL;
-    if (!cJSON_IsNumber(v)) return;
-    g_reticleWant = (uint32_t)v->valuedouble;
-    g_reticleLeft = RETICLE_WATCH_SECONDS;
-    g_reticleNext = RETICLE_CHECK_SECONDS;
-    g_reticleWatch = 1;
-    LOG("mod content: R-40 Sightliner reticle %u is checked every %g s for %g s (Scope of Authority sets its own after login)", g_reticleWant,
-        (double)RETICLE_CHECK_SECONDS, (double)RETICLE_WATCH_SECONDS);
-}
-
-static void ReticleTick(float dt)
-{
-    if (!g_reticleWatch) return;
-    g_reticleLeft -= dt;
-    g_reticleNext -= dt;
-    if (g_reticleNext <= 0.0f)
-    {
-        g_reticleNext = RETICLE_CHECK_SECONDS;
-        uint32_t record = 0, now = 0;
-        uintptr_t at = RecordAt(&kDirect[0], SIGHTLINER_ENTITY, &record); /* WeaponDataComponentData */
-        if (at && Peek(at + RETICLE_OFFSET, &now, 4) && now != g_reticleWant)
-        {
-            if (g_hf->write(at + RETICLE_OFFSET, &g_reticleWant, 4) == 0) { g_reticleFixes++; LOG("mod content: R-40 Sightliner reticle held %u, set back to %u", now, g_reticleWant); }
-            else LOG("mod content: R-40 Sightliner reticle held %u; writing %u was refused", now, g_reticleWant);
-        }
-    }
-    if (g_reticleLeft <= 0.0f)
-    {
-        g_reticleWatch = 0;
-        LOG("mod content: R-40 Sightliner reticle check finished (%d correction(s))", g_reticleFixes);
-    }
 }
 
 static void Attempt(void)
@@ -771,23 +729,17 @@ static void Attempt(void)
     Tally check = Pass(0);
     if (check.waiting && g_waited < GIVE_UP_SECONDS) return; /* not all readable yet: again in a second */
     Tally t = Pass(1);
-    LOG("mod content: %d value(s) applied (%d of them by direct write), %d refused by HellForge, %d skipped (see above)%s", t.applied,
-        g_directCount, t.refused, t.missing, check.waiting ? "; some were still not readable after waiting" : "");
+    LOG("mod content: %d value(s) applied, %d refused by HellForge, %d skipped (see above)%s", t.applied,
+        t.refused, t.missing, check.waiting ? "; some were still not readable after waiting" : "");
     g_state = 2;
-    if (g_directCount) DirectTick();
-    ReticleStart();
 }
 
 void ModContentTick(float dt)
 {
     TextTick(dt);
-    ReticleTick(dt);
-    if (g_state == 2 && g_directCount)
-    {
-        g_directWait -= dt;
-        if (g_directWait <= 0.0f) { g_directWait = RETRY_SECONDS; DirectTick(); }
-        return;
-    }
+#if MOD_CONTENT_FALCHION_HEAT
+    FalchionHeatTick(dt);
+#endif
     if (g_state != 1) return;
     g_waited += dt;
     g_wait -= dt;

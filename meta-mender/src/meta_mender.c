@@ -1,8 +1,11 @@
-/* Titan Stun (local.titan-stun): a HellForge code mod for game build 25480438.
+/* Meta Mender (local.meta-mender): a HellForge code mod for game build 25480438.
  *
- * Makes the Bile Titan, the Spore Burst Bile Titan and the Impaler stunnable: each gets a Stun entry in its status-effect
- * receiver (StatusEffectReceiverComponentData) with the Charger's stun thresholds. Their stun immunity is the absence of
- * that entry. Tested in game (0.5.0): Titans given the entry in their first empty slot are stunned by the G-23.
+ * Makes the Bile Titan, the Spore Burst Bile Titan, the Impaler, the Factory Strider (Spawner and Spawner Jammer) and the
+ * Vox Engine (Siege Engine and Entry 0459) stunnable: each gets a Stun entry in its status-effect receiver
+ * (StatusEffectReceiverComponentData) with the Charger's stun thresholds. Their stun immunity is the absence of that
+ * entry. Tested in game (0.5.0): Titans given the entry in their first empty slot are stunned by the G-23. The Factory
+ * Striders and the Vox Engines have no status entries at all in this build's data (HellForge's enemy data,
+ * mappings/enemy-combat.json: no Stun, fire, acid, electric or gas), so theirs goes in slot 0; not yet tested in game.
  *
  * Also sets the G-6 Frag grenade's shrapnel count to 400 (vanilla 35): ExplosionSettings row 257 ("G-6 Frag
  * (detonation)"), field shrapnel_count (+0x50). That one is a named HellForge field, so it goes through HellForge's own
@@ -23,10 +26,15 @@
  *      (the same two addresses HellForge's own loader uses for this build, native/mod-loader/registry.c).
  *   2. The table for index 307 must carry the header [307][0x6062C233]["LDLD"][1][0x6062C233][size][1][0] just before it.
  *      If 307 does not, every index is checked and exactly one must match.
- *   3. size = 16 * indices + 46600 * records; 648 index rows (HellForge's count for table 307). The index rows are
- *      surveyed into the log; the rows of the Charger and the units changed must each name a record below `records`, flags 0.
+ *   3. size = 16 * indices + 46600 * records. The game's own table has 648 index rows (HellForge's count for table 307);
+ *      HellForge grows the index when mods add many entities (982 rows in a session with the weapon mods) and keeps the
+ *      game's 325 records, so the rows are 648 when that leaves whole records; else the one solution with records <= rows <=
+ *      2 * records + 2; else what is left of the size after 325 records, in 16-byte rows (at most 16 times 648). The index
+ *      rows are surveyed into the log; the rows of the Charger and the units changed must each name a record below
+ *      `records`, flags 0.
  *   4. A record: 8 zones of 5816 bytes; zone 0 holds 33 entries of 176 bytes from +8; an entry's type is at +140, its
- *      min and max thresholds at +144 and +148. An empty entry is type 0, min 0.0, max 1.0.
+ *      min and max thresholds at +144 and +148. An unused entry is type 0 (min 0.0, max 1.0 on the Titans); the list the
+ *      game reads ends at the first type 0, whatever its min and max.
  *   5. The Charger must have a type-22 (Stun) entry; its min and max are what the units get. A unit's entries are packed
  *      from slot 0 and the game reads them up to the first empty one, so each unit's FIRST empty slot in zone 0 is filled
  *      (0.4.0 used the last one, slot 32, which the game never reached): min and max first, the type last. A unit that
@@ -45,6 +53,7 @@
 #define TABLE_TYPE 0x6062C233u  /* StatusEffectReceiverComponentData */
 #define TABLE_ROWS 648u         /* registry.c kSlots {307, 648} */
 #define RECORD_SIZE 46600u
+#define TABLE_RECORDS 325u      /* registry.c kSlots {307, 648}: the game's own record count, which HellForge's growth keeps */
 #define SCAN_LIMIT 512u
 #define ENTRIES 33u
 #define ENTRY_SIZE 176u
@@ -61,11 +70,17 @@
 #define LURE_SHRAPNEL 400u    /* vanilla 35 */
 
 /* The units given Stun, when they have no Stun entry of their own. The Impaler's tentacles are separate units, also
- * without Stun; add {0x672F7DA17F3BA34Aull, "Impaler Tentacle"} to stun them along with the body. */
+ * without Stun; add {0x672F7DA17F3BA34Aull, "Impaler Tentacle"} to stun them along with the body. The Factory Strider's
+ * and the Vox Engine's other entries (Factory Strider entries 0126, 0266, 0279, 0343, 0495, Vox Engine entries 0249, 1123)
+ * are not enemy records in HellForge's data (four of them are mounted weapons) and are left alone. */
 static const struct { uint64_t resource; const char* name; } kTargets[] = {
     {0x9E2E17F2CCCCAFDDull, "Bile Titan"},
     {0xEF04CB84D097A497ull, "Spore Burst Bile Titan"},
     {0xDCF8E74212FBEE3Bull, "Impaler"},
+    {0xD37E8D120D2836E3ull, "Factory Strider"},
+    {0x30F2DEE2333F227Aull, "Factory Strider (Spawner Jammer)"},
+    {0xBC242702FB46B7E7ull, "Vox Engine"},
+    {0x611BA777783B08A2ull, "Vox Engine (Entry 0459)"},
 };
 
 static const HfApi* g_hf;
@@ -129,14 +144,24 @@ static int FindTable(uintptr_t state, Table* out, uintptr_t* seen, const char** 
     uint32_t rows = TABLE_ROWS;
     if (index != TABLE_INDEX || (uint64_t)rows * 16u >= size || (size - rows * 16u) % RECORD_SIZE != 0)
     {
-        /* not HellForge's known table 307: the one solution with records <= rows <= 2 * records + 2 */
+        /* not the game's own 648 rows: the one solution with records <= rows <= 2 * records + 2 */
         int solutions = 0;
+        uint32_t solved = 0;
         for (uint32_t r = 1; (uint64_t)r * RECORD_SIZE <= size; r++)
         {
             uint32_t rest = size - r * RECORD_SIZE;
-            if (rest % 16 == 0 && rest / 16 >= r && rest / 16 <= 2 * r + 2) { rows = rest / 16; solutions++; }
+            if (rest % 16 == 0 && rest / 16 >= r && rest / 16 <= 2 * r + 2) { solved = rest / 16; solutions++; }
         }
-        if (solutions != 1) { *why = "its size does not resolve to index rows and records"; return 0; }
+        if (solutions == 1) rows = solved;
+        else
+        {
+            /* table 307 with its index grown far past the game's rows (HellForge's growth keeps the game's 325 records):
+             * what is left of the size after them is the index, in 16-byte rows, at most 16 times the game's */
+            uint32_t kept = TABLE_RECORDS * RECORD_SIZE;
+            if (index != TABLE_INDEX || size <= kept || (size - kept) % 16 != 0 || (size - kept) / 16 <= TABLE_ROWS || (size - kept) / 16 > 16u * TABLE_ROWS)
+            { *why = "its size does not resolve to index rows and records"; return 0; }
+            rows = (size - kept) / 16;
+        }
     }
     uint32_t records = (size - rows * 16u) / RECORD_SIZE;
     uint8_t probe[16];
@@ -207,7 +232,9 @@ static int EntryAt(uintptr_t record, uint32_t slot, Entry* e)
     return 1;
 }
 
-static int Empty(const Entry* e) { return e->type == 0 && e->min == 0.0f && e->max == 1.0f; }
+/* An unused entry: type 0, where the game's list of a unit's statuses ends (the Titans' unused entries read min 0.0,
+ * max 1.0; other thresholds there do not matter). */
+static int Empty(const Entry* e) { return e->type == 0; }
 
 /* The unit's zone-0 entries in the log; *stunSlot its type-22 slot (or -1), *firstEmpty its first empty slot (or -1).
  * The entries are packed from slot 0 (the game reads them in order up to the first empty one), so a new entry goes in
@@ -220,7 +247,16 @@ static int Describe(const char* name, uintptr_t record, int* stunSlot, int* firs
     {
         Entry e;
         if (!EntryAt(record, slot, &e)) { LOG("%s: entry %u is unreadable", name, slot); return 0; }
-        if (Empty(&e)) { empty++; if (*firstEmpty < 0) *firstEmpty = (int)slot; continue; }
+        if (Empty(&e))
+        {
+            empty++;
+            if (*firstEmpty < 0)
+            {
+                *firstEmpty = (int)slot;
+                if (e.min != 0.0f || e.max != 1.0f) LOG("%s: first unused slot %u reads min %.2f max %.2f", name, slot, (double)e.min, (double)e.max);
+            }
+            continue;
+        }
         if (*firstEmpty >= 0) *packed = 0;
         if (e.type == STUN && *stunSlot < 0) *stunSlot = (int)slot;
         LOG("%s: slot %2u type %u min %.2f max %.2f", name, slot, e.type, (double)e.min, (double)e.max);
@@ -365,10 +401,13 @@ static void ProjectilesReady(HfMod* mod, HfEvent event, void* user)
 
 void ModContentInit(const HfApi* hf, HfMod* mod); /* mod_content.c */
 void ModContentTick(float dt);
+void LensFocusInit(const HfApi* hf, HfMod* mod); /* lens_focus.c: the LAS-12 Sai Focus Lens's spread */
+void LensFocusTick(float dt);
 
 static void FragTick(HfMod* mod, float dt, void* user)
 {
     ModContentTick(dt);
+    LensFocusTick(dt);
     if (g_fragState != 1) return;
     g_fragWaited += dt;
     g_fragWait -= dt;
@@ -401,6 +440,7 @@ HF_MOD_EXPORT int hellforge_mod_init(const HfApi* hf, HfMod* mod)
     if (hf->on(mod, HF_EVENT_PROJECTILES_READY, ProjectilesReady, NULL) != 0 || !hf->on_game_thread(mod, FragTick, NULL))
         hf->log(mod, "could not wait for the explosion table; the Frag and Lure Mine stay vanilla");
     ModContentInit(hf, mod);
+    LensFocusInit(hf, mod);
     hf->log(mod, "waiting for game.dll");
     return 0;
 }

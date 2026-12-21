@@ -24,32 +24,24 @@
       "damage.durable_damage": 300,
       "damage.standard_damage": 450,
       "magazine.magazines_from_supply": 8,
+      "magazine.spare_magazines": 8,
       "magazine.starting_magazines": 5,
+      "reload.duration": 2.5,
       "weapon.capacity": 6,
-      "weapon.ergonomics": 55,
-      "weapon.fire_rate": 40,
-      "weapon.third_person_reticle": 4,
-      "weapon.sway": 0.5
+      "weapon.fire_rate": 40
     },
     "P-44 Mist": {
-      "damage.durable_damage": 60,
+      "damage.durable_damage": 55,
       "damage.push_force": 5,
       "damage.stagger": 20,
-      "damage.standard_damage": 180,
+      "damage.standard_damage": 165,
       "magazine.magazines_from_supply": 8,
       "magazine.spare_magazines": 8,
       "magazine.starting_magazines": 6,
       "projectile.drag": 0.8,
       "projectile.mass": 15,
       "reload.duration": 2,
-      "weapon.capacity": 24,
-      "weapon.ergonomics": 80,
-      "weapon.recoil_drift_vertical": 24,
-      "weapon.vertical_spread": 5,
-      "weapon.sway": 0.7,
-      "weapon.horizontal_spread": 5,
-      "weapon.recoil_climb_vertical": 30,
-      "weapon.recoil_drift_horizontal": 20
+      "weapon.capacity": 24
     }
   },
   "mod:giblett/amw20_apex/apex": {
@@ -59,33 +51,20 @@
       "damage.primary.standard_damage": 1500,
       "projectile.primary.mass": 100,
       "projectile.primary.velocity": 1050,
-      "weapon.ergonomics": 20,
-      "weapon.fire_rate": 60,
-      "weapon.recoil_climb_horizontal": 12,
-      "weapon.recoil_climb_vertical": 120,
-      "weapon.recoil_drift_horizontal": 120,
-      "weapon.recoil_drift_vertical": 480,
-      "weapon.third_person_reticle": 4,
-      "weapon.sway": 0.8
+      "weapon.fire_rate": 60
     }
   },
   "mod:giblett/las44_nova/nova": {
     "giblett/las44_nova/nova": {
       "damage.primary.demolition": 20,
       "projectile.primary.velocity": 1300,
-      "weapon.ergonomics": 40,
-      "weapon.sway": 0.7,
       "heat.charge_gain_per_second": 75,
       "heat.cool_per_second": 25,
-      "heat.cool_per_second_overheated": 25,
-      "weapon.recoil_climb_vertical": 80,
-      "weapon.recoil_drift_vertical": 80
+      "heat.cool_per_second_overheated": 25
     }
   },
   "mod:giblett/incinerator/incinerator": {
     "giblett/incinerator/incinerator": {
-      "weapon.ergonomics": 30,
-      "weapon.sway": 0.8,
       "rounds.spare_rounds": 42,
       "rounds.starting_rounds": 30,
       "rounds.rounds_from_supply": 30,
@@ -102,15 +81,7 @@
       "terminal.primary.expiry.explosion": 41,
       "terminal.primary.impact.explosion": 41,
       "magazine.spare_magazines": 12,
-      "magazine.starting_magazines": 12,
-      "weapon.ergonomics": 40,
-      "weapon.sway": 0.8,
-      "weapon.horizontal_spread": 1,
-      "weapon.vertical_spread": 1,
-      "weapon.recoil_drift_horizontal": 25,
-      "weapon.recoil_drift_vertical": 150,
-      "weapon.recoil_climb_horizontal": 10,
-      "weapon.recoil_climb_vertical": 50
+      "magazine.starting_magazines": 12
     }
   },
   "mod:giblett/incendiary_gatling_barrage/incendiary_gatling_barrage": {
@@ -135,11 +106,6 @@
       "orbital.salvos": 8
     }
   },
-  "mod:giblett/sanitiser/sanitiser": {
-    "giblett/sanitiser/sanitiser": {
-      "weapon.ergonomics": 20
-    }
-  },
   "mod:skyeshade/compendium/orbital_gas_barrage": {
     "skyeshade/compendium/orbital_gas_barrage": {
       "stratagem.cooldown": 210,
@@ -159,12 +125,7 @@
       "presentation.armor_penetration": 3085090887,
       "presentation.traits.1": 3085090887,
       "projectile.drag": 0.2,
-      "weapon.fire_rate": 1120,
-      "weapon.sway": 0.5,
-      "weapon.recoil_climb_horizontal": 4,
-      "weapon.recoil_climb_vertical": 20,
-      "weapon.recoil_drift_horizontal": 10,
-      "weapon.recoil_drift_vertical": 15
+      "weapon.fire_rate": 1080
     }
   },
   "mod:skyeshade/compendium/orbital_ems_barrage": {
@@ -184,21 +145,24 @@
   },
   "mod:giblett/laser_bushwhacker/laser_bushwhacker": {
     "giblett/laser_bushwhacker/laser_bushwhacker": {
-      "beam.damage.damage.durable_damage": 10,
+      "beam.damage.damage.durable_damage": 12,
       "beam.damage.damage.push_force": 0,
       "beam.damage.damage.stagger": 10,
       "beam.damage.damage.standard_damage": 60,
-      "weapon.horizontal_spread": 150,
-      "weapon.sway": 0.8
+      "heat.cool_per_second": 15,
+      "heat.heat_per_shot": 12
     }
   },
   "mod:giblett/laser_dmr/laser_dmr": {
     "giblett/laser_dmr/laser_dmr": {
       "beam.damage.damage.durable_damage": 500,
-      "beam.damage.damage.standard_damage": 3000,
-      "weapon.horizontal_spread": 0.5,
-      "weapon.sway": 0.6,
-      "weapon.vertical_spread": 0.5
+      "beam.damage.damage.standard_damage": 3000
+    }
+  },
+  "mod:dune/lasgun": {
+    "dune/lasgun": {
+      "beam.damage.damage.standard_damage": 60,
+      "beam.damage.damage.durable_damage": 12
     }
   }
 }
