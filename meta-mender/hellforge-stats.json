@@ -27,6 +27,7 @@
     },
     "AC-8 Autocannon": {
       "damage.primary.durable_damage": 325,
+      "damage.primary.stagger": 40,
       "reload.duration": 2.5
     },
     "APW-1 Anti-Materiel Rifle": {
@@ -1486,6 +1487,7 @@
   },
   "throwables": {
     "G-10 Incendiary": {
+      "explosion.damage.ap_direct": 4,
       "explosion.damage.durable_damage": 200,
       "explosion.damage.stagger": 40,
       "explosion.damage.standard_damage": 200,
@@ -1522,6 +1524,7 @@
       "throwable.starting_count": 3
     },
     "G-13 Incendiary Impact": {
+      "explosion.damage.ap_direct": 4,
       "explosion.damage.durable_damage": 200,
       "explosion.damage.push_force": 20,
       "explosion.damage.stagger": 40,
@@ -1600,6 +1603,9 @@
       "throwable.explosion_delay": 2.9,
       "throwable.max_count": 4,
       "throwable.starting_count": 3
+    },
+    "G-8 Immolation": {
+      "explosion.damage.ap_direct": 4
     },
     "G-89 Smokescreen": {
       "throwable.max_count": 6
