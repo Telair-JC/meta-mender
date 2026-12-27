@@ -1,4 +1,4 @@
-Meta Mender 0.9.1 beta (HellForge shared gameplay mod)
+Meta Mender 0.9.5 beta (HellForge shared gameplay mod)
 Part of the Helldivers Hotfixer Modpack (https://github.com/Telair-JC/helldivers-hotfixer). Required together with Weakpoint Wrangler.
 In: Complete Experience.
 
@@ -40,17 +40,18 @@ CODE
   Besides the stats files, a small code part (src/meta_mender.c) makes the Bile Titan, Spore Burst Bile Titan, Impaler, Factory
   Strider spawners and Vox Engine stunnable, and sets the G-6 Frag and TM-1 Lure Mine shrapnel to 400. The aiming of the Factory
   Strider and the Vox Engine can be disrupted by Stun Grenades, but this does not prevent them from firing. Another
-  (src/mod_content.c) applies the values for weapons and stratagems that other mods add. A third (src/lens_focus.c) sets the
-  LAS-12 Sai's Focusing lens spread to 15.
+  (src/mod_content.c) applies the values for weapons and stratagems that other mods add, then reads each one back every 3 seconds for 30
+  seconds and puts it back if the other mod changed it. A third (src/lens_focus.c) sets the
+  LAS-12 Sai's Focusing lens spread to 15. A fourth (src/shear_windup.c) sets the LAS-22 Shear's wind-up, for each of its heat sinks.
 
 OTHER MODS IT TUNES WHEN THEY ARE INSTALLED
   Giblett's Laser Bushwhacker, Laser DMR, Rail Tank, Laser Tank, AMW-20 Apex, LAS-44 Nova, Incinerator, Pylon Launcher, Incendiary
   Gatling Barrage, Orbital Arc Barrage and Orbital Plasma Barrage; Scope of Authority's R-40 Sightliner and P-44 Mist; the Stratagem
-  Compendium's Orbital Gas Barrage, Orbital EMS Barrage and HMG Sentry; the HELLDIVERS X DUNE warbond's CE-96 Lasgun; and the AR-23L
-  Liberator Legacy. Nothing here needs them: a mod that is not installed has its values skipped with one log line.
+  Compendium's Orbital Gas Barrage, Orbital EMS Barrage and HMG Sentry; the HELLDIVERS X DUNE warbond's CE-96 Lasgun; the Helldrivers
+  Warbond's LAS-22 Shear; and the AR-23L Liberator Legacy. Nothing here needs them: a mod that is not installed has its values skipped with one log line.
 
 INSTALL
-  1. Put meta-mender-0.9.1.zip in <HellForge>\mods (keep it as the zip).
+  1. Put meta-mender-0.9.5.zip in <HellForge>\mods (keep it as the zip).
   2. Switch it on on the Mods page.
   3. Play. Changes apply to the next session.
 
@@ -62,7 +63,8 @@ CO-OP
   players and refuses a join when the files differ; MOD SYNC can offer a joiner the host's copy.
 
 LOG
-  mod-local.meta-mender.log (under the CONSOLE page's log folder). It lists every value applied, refused or skipped.
+  mod-local.meta-mender.log (under the CONSOLE page's log folder). It lists every value applied, refused or skipped, and every value another mod rewrote
+  after it was set (lines beginning "verify:").
 
 CREDITS
   Written for the Helldivers Hotfixer Modpack by Telair.

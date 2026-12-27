@@ -403,11 +403,14 @@ void ModContentInit(const HfApi* hf, HfMod* mod); /* mod_content.c */
 void ModContentTick(float dt);
 void LensFocusInit(const HfApi* hf, HfMod* mod); /* lens_focus.c: the LAS-12 Sai Focus Lens's spread */
 void LensFocusTick(float dt);
+void ShearWindupInit(const HfApi* hf, HfMod* mod); /* shear_windup.c: the LAS-22 Shear's wind-up (Helldrivers Warbond) */
+void ShearWindupTick(float dt);
 
 static void FragTick(HfMod* mod, float dt, void* user)
 {
     ModContentTick(dt);
     LensFocusTick(dt);
+    ShearWindupTick(dt);
     if (g_fragState != 1) return;
     g_fragWaited += dt;
     g_fragWait -= dt;
@@ -441,6 +444,7 @@ HF_MOD_EXPORT int hellforge_mod_init(const HfApi* hf, HfMod* mod)
         hf->log(mod, "could not wait for the explosion table; the Frag and Lure Mine stay vanilla");
     ModContentInit(hf, mod);
     LensFocusInit(hf, mod);
+    ShearWindupInit(hf, mod);
     hf->log(mod, "waiting for game.dll");
     return 0;
 }

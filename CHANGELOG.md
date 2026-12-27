@@ -2,6 +2,15 @@
 
 Every value is listed old → new on the [Complete patch notes](https://telair-jc.github.io/helldivers-hotfixer/). "Old" is the game's own value.
 
+## 0.9.5 (beta)
+
+- LAS-22 Shear (Helldrivers Warbond mod): faster wind-up, like the LAS-5 Scythe's. Applied only while that mod is on.
+  - Standard Heatsink: charge needed 100 → 40, charge gained 300 → 400 per second, charge lost when idle 100 → 800 per second
+  - High Capacity Heatsink: charge needed 100 → 40, charge gained 300 → 400 per second, charge lost when idle 500 → 400 per second
+  - Rapid Heatsink: charge needed 100 → 40, charge lost when idle 50 → 400 per second
+- Orbital Plasma Barrage (Beelzebub's Stratagem Pack): fixed its changes never applying (salvos 6 → 8, time between salvos 2.0 → 0.5 s, scatter 27 → 25 m)
+- Changes to weapons and stratagems from other mods are now checked for 30 seconds after they are made and put back if the other mod overwrites them. This fixes the ARC-11 Pylon Launcher's spear losing its new blast when its fuse ends.
+
 ## 0.9.1 (beta)
 
 - AC-8 Autocannon: direct-hit stagger 30 → 40
