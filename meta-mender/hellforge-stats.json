@@ -1472,6 +1472,9 @@
       "stratagem.cooldown": 12,
       "explosion.damage.demolition": 30
     },
+    "Eagle Napalm Airstrike": {
+      "stratagem.cooldown": 12
+    },
     "Eagle Smoke Strike": {
       "stratagem.cooldown": 12
     },

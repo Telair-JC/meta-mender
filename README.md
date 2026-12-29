@@ -4,7 +4,7 @@ The core of the rebalance modpack.
 
 Part of the **Helldivers Hotfixer Modpack**, a set of HellForge mods for Helldivers 2 ([github.com/Telair-JC/helldivers-hotfixer](https://github.com/Telair-JC/helldivers-hotfixer)). Required together with Weakpoint Wrangler. Included in: Complete Experience.
 
-**Version 0.9.5 (beta).** Patch notes: [Complete](https://telair-jc.github.io/helldivers-hotfixer/complete.html), [Vanilla+](https://telair-jc.github.io/helldivers-hotfixer/vanilla-plus.html). Per-mod changes: [CHANGELOG.md](CHANGELOG.md).
+**Version 0.9.6 (beta).** Patch notes: [Complete](https://telair-jc.github.io/helldivers-hotfixer/complete.html), [Vanilla+](https://telair-jc.github.io/helldivers-hotfixer/vanilla-plus.html). Per-mod changes: [CHANGELOG.md](CHANGELOG.md).
 
 ## What it does
 
@@ -15,7 +15,7 @@ Part of the **Helldivers Hotfixer Modpack**, a set of HellForge mods for Helldiv
 - Ballistic secondaries are more able to compete with their explosive counterparts through damage, accuracy, and ammo increases. Re-Educator reworked to better fill a crowd control niche.
 - Support weapons are retuned across all five groups. Plasma weapons get more demolition force, and the flamethrowers' fire application and damage per minute are matched to the Cremator. The Railgun returns to (nearly) its former glory, with a fully charged shot able to over-penetrate and kill Charger legs in a single shot. Anti-Materiel Rifle is better at dealing with material. Laser Cannon has a more defined role for clearing chaff and elite enemies.
 - Grenades reworked across the board to meet the power level of the best performers, being pushed more to the role of a more powerful and limited resource. Grenades are slightly more plentiful on average (to offset Supply Bag changes), Stun Grenades work against more large enemies, and Frag/Explosive grenades are worth using.
-- Stratagems are retuned. Many Orbital cooldowns are shortened, Eagles re-arm faster, Expendables have more uptime. Sentries, Orbitals, Companions, Backpacks, and Shields have all received some tuning to give them more distinct roles.
+- Stratagems are retuned. Many Orbital cooldowns are shortened, Eagles have shorter cooldowns, Expendables have more uptime. Sentries, Orbitals, Companions, Backpacks, and Shields have all received some tuning to give them more distinct roles.
 - Limited and targeted nerfs to a handful of balance-warping equipment, with the Supply Bag being most notable (now holding 2 supplies instead of 4).
 - Ammo and reloads generally improved. Many weapons carry more spare magazines and reload slightly faster. Ammo for the Ultimatum, Breacher, Missile Pistol, Grenade Pistol and stims is slightly more plentiful to adapt to Supply Bag changes.
 - A handful of armor passives and boosters are also adjusted: Reduced Signature, Scout, Surplus EAT Allocation, and the Sample Scanner and Sample Extricator.
@@ -31,7 +31,7 @@ Giblett's Laser Bushwhacker, Laser DMR, Rail Tank, Laser Tank, AMW-20 Apex, LAS-
 
 ## Install
 
-1. Put `meta-mender-0.9.5.zip` in `<HellForge>\mods` (keep it as the zip).
+1. Put `meta-mender-0.9.6.zip` in `<HellForge>\mods` (keep it as the zip).
 2. Switch it on on the Mods page.
 3. Play. Changes apply to the next session.
 
@@ -65,4 +65,4 @@ License: MIT, see `LICENSE`.
 
 ## Releasing (maintainers)
 
-Nothing in this mod holds the game's own bytes. Use **Prepare for sharing** (or `prepare-for-sharing.bat`) all the same, so every mod in the pack is zipped the same way, and upload `<HellForge>\exports\meta-mender-0.9.5.zip` to the Release.
+Nothing in this mod holds the game's own bytes. Use **Prepare for sharing** (or `prepare-for-sharing.bat`) all the same, so every mod in the pack is zipped the same way, and upload `<HellForge>\exports\meta-mender-0.9.6.zip` to the Release.

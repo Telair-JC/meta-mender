@@ -2,6 +2,11 @@
 
 Every value is listed old → new on the [Complete patch notes](https://telair-jc.github.io/helldivers-hotfixer/). "Old" is the game's own value.
 
+## 0.9.6 (beta)
+
+- Eagle Napalm Airstrike: cooldown 15 → 12 s, like the other Eagles
+- Newer HellForge versions now warn on the Mods page when Weakpoint Wrangler is missing or switched off, since the two are required together
+
 ## 0.9.5 (beta)
 
 - LAS-22 Shear (Helldrivers Warbond mod): faster wind-up, like the LAS-5 Scythe's. Applied only while that mod is on.

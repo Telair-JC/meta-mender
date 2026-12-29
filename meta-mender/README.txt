@@ -1,4 +1,4 @@
-Meta Mender 0.9.5 beta (HellForge shared gameplay mod)
+Meta Mender 0.9.6 beta (HellForge shared gameplay mod)
 Part of the Helldivers Hotfixer Modpack (https://github.com/Telair-JC/helldivers-hotfixer). Required together with Weakpoint Wrangler.
 In: Complete Experience.
 
@@ -25,7 +25,7 @@ WHAT IT DOES
   - Grenades reworked across the board to meet the power level of the best performers, being pushed more to the role of a more
     powerful and limited resource. Grenades are slightly more plentiful on average (to offset Supply Bag changes), Stun Grenades
     work against more large enemies, and Frag/Explosive grenades are worth using.
-  - Stratagems are retuned. Many Orbital cooldowns are shortened, Eagles re-arm faster, Expendables have more uptime. Sentries,
+  - Stratagems are retuned. Many Orbital cooldowns are shortened, Eagles have shorter cooldowns, Expendables have more uptime. Sentries,
     Orbitals, Companions, Backpacks, and Shields have all received some tuning to give them more distinct roles.
   - Limited and targeted nerfs to a handful of balance-warping equipment, with the Supply Bag being most notable (now holding 2
     supplies instead of 4).
@@ -51,7 +51,7 @@ OTHER MODS IT TUNES WHEN THEY ARE INSTALLED
   Warbond's LAS-22 Shear; and the AR-23L Liberator Legacy. Nothing here needs them: a mod that is not installed has its values skipped with one log line.
 
 INSTALL
-  1. Put meta-mender-0.9.5.zip in <HellForge>\mods (keep it as the zip).
+  1. Put meta-mender-0.9.6.zip in <HellForge>\mods (keep it as the zip).
   2. Switch it on on the Mods page.
   3. Play. Changes apply to the next session.
 
