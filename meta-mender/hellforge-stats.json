@@ -401,7 +401,7 @@
     },
     "LAS-58 Talon": {
       "heat.heat_per_shot": 13,
-      "damage.durable_damage": 25
+      "damage.durable_damage": 33
     },
     "LAS-7 Dagger": {
       "damage.durable_damage": 75,
@@ -506,7 +506,8 @@
     "MGX-42 Bullet Storm": {
       "damage.primary.durable_damage": 30,
       "damage.primary.standard_damage": 90,
-      "projectile.primary.velocity": 650
+      "projectile.primary.velocity": 650,
+      "weapon.fire_rate": 1200
     },
     "MLS-4X Commando": {
       "damage.primary.ap_extreme": 4,
@@ -778,9 +779,10 @@
       "projectile.velocity": 500
     },
     "R/40-K Hot-Shot Marksman Rifle": {
-      "damage.standard_damage": 320,
+      "damage.standard_damage": 480,
       "projectile.velocity": 1300,
-      "weapon.fire_rate": 300
+      "weapon.fire_rate": 300,
+      "damage.durable_damage": 120
     },
     "RS-422 Railgun": {
       "charge.damage_multiplier_overcharge": 1.75,
@@ -800,8 +802,8 @@
       "charge.penetration_multiplier_overcharge": 1.75
     },
     "S-11 Speargun": {
-      "damage.primary.durable_damage": 1000,
-      "damage.primary.standard_damage": 1200,
+      "damage.primary.durable_damage": 840,
+      "damage.primary.standard_damage": 1050,
       "projectile.primary.drag": 3,
       "projectile.primary.velocity": 100,
       "projectile.primary.lifetime": 2

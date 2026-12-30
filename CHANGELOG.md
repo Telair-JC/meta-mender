@@ -2,6 +2,15 @@
 
 Every value is listed old → new on the [Complete patch notes](https://telair-jc.github.io/helldivers-hotfixer/). "Old" is the game's own value.
 
+## 0.9.7 (beta)
+
+Changes below are listed from 0.9.6 to 0.9.7.
+
+- R/40-K Hot-Shot Marksman Rifle: damage 320 → 480, durable damage 40 → 120
+- LAS-58 Talon: durable damage 25 → 33
+- MGX-42 Bullet Storm: fire rate 1300 → 1200 rpm
+- S-11 Speargun and ARC-11 Pylon Launcher (Beelzebub's Stratagem Pack): damage 1200 → 1050, durable damage 1000 → 840
+
 ## 0.9.6 (beta)
 
 - Eagle Napalm Airstrike: cooldown 15 → 12 s, like the other Eagles

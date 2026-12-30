@@ -73,8 +73,8 @@
   },
   "mod:giblett/pylon_launcher/pylon_launcher": {
     "giblett/pylon_launcher/pylon_launcher": {
-      "damage.primary.durable_damage": 1000,
-      "damage.primary.standard_damage": 1200,
+      "damage.primary.durable_damage": 840,
+      "damage.primary.standard_damage": 1050,
       "projectile.primary.drag": 3,
       "projectile.primary.lifetime": 2,
       "projectile.primary.velocity": 100,
