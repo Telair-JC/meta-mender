@@ -2,6 +2,10 @@
 
 Every value is listed old → new on the [Complete patch notes](https://telair-jc.github.io/helldivers-hotfixer/). "Old" is the game's own value.
 
+## 0.9.8 (beta)
+
+- No changes, revision changed to keep parity with modpack
+
 ## 0.9.7 (beta)
 
 Changes below are listed from 0.9.6 to 0.9.7.

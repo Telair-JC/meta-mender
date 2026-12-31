@@ -1,4 +1,4 @@
-Meta Mender 0.9.7 beta (HellForge shared gameplay mod)
+Meta Mender 0.9.8 beta (HellForge shared gameplay mod)
 Part of the Helldivers Hotfixer Modpack (https://github.com/Telair-JC/helldivers-hotfixer). Required together with Weakpoint Wrangler.
 In: Complete Experience.
 
@@ -51,7 +51,7 @@ OTHER MODS IT TUNES WHEN THEY ARE INSTALLED
   Warbond's LAS-22 Shear; and the AR-23L Liberator Legacy. Nothing here needs them: a mod that is not installed has its values skipped with one log line.
 
 INSTALL
-  1. Put meta-mender-0.9.7.zip in <HellForge>\mods (keep it as the zip).
+  1. Put meta-mender-0.9.8.zip in <HellForge>\mods (keep it as the zip).
   2. Switch it on on the Mods page.
   3. Play. Changes apply to the next session.
 
