@@ -405,12 +405,15 @@ void LensFocusInit(const HfApi* hf, HfMod* mod); /* lens_focus.c: the LAS-12 Sai
 void LensFocusTick(float dt);
 void ShearWindupInit(const HfApi* hf, HfMod* mod); /* shear_windup.c: the LAS-22 Shear's wind-up (Helldrivers Warbond) */
 void ShearWindupTick(float dt);
+void RecoillessInit(const HfApi* hf, HfMod* mod); /* recoilless.c: the GR-8 Recoilless Rifle's blast and shrapnel */
+void RecoillessTick(float dt);
 
 static void FragTick(HfMod* mod, float dt, void* user)
 {
     ModContentTick(dt);
     LensFocusTick(dt);
     ShearWindupTick(dt);
+    RecoillessTick(dt);
     if (g_fragState != 1) return;
     g_fragWaited += dt;
     g_fragWait -= dt;
@@ -445,6 +448,7 @@ HF_MOD_EXPORT int hellforge_mod_init(const HfApi* hf, HfMod* mod)
     ModContentInit(hf, mod);
     LensFocusInit(hf, mod);
     ShearWindupInit(hf, mod);
+    RecoillessInit(hf, mod);
     hf->log(mod, "waiting for game.dll");
     return 0;
 }

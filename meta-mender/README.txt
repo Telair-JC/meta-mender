@@ -1,4 +1,4 @@
-Meta Mender 0.9.8 beta (HellForge shared gameplay mod)
+Meta Mender 0.9.8.1 beta (HellForge shared gameplay mod)
 Part of the Helldivers Hotfixer Modpack (https://github.com/Telair-JC/helldivers-hotfixer). Required together with Weakpoint Wrangler.
 In: Complete Experience.
 
@@ -43,6 +43,11 @@ CODE
   (src/mod_content.c) applies the values for weapons and stratagems that other mods add, then reads each one back every 3 seconds for 30
   seconds and puts it back if the other mod changed it. A third (src/lens_focus.c) sets the
   LAS-12 Sai's Focusing lens spread to 15. A fourth (src/shear_windup.c) sets the LAS-22 Shear's wind-up, for each of its heat sinks.
+  A fifth (src/recoilless.c) gives the GR-8 Recoilless Rifle's HEAT round a second blast. The round hits and goes off as in the game;
+  0.1 seconds later the Quasar Cannon's blast goes off in the same place and throws 10 pieces of shrapnel forward in a 4.5 degree
+  cone. It is the game's own way to go off twice, as the Eagle 500kg Bomb does. The HE round is unchanged.
+  The shrapnel on or off, the number of pieces, the cone and the delay are on the GR-8's page in the F8 menu. They are saved in
+  mods\meta-mender-recoilless.ini, which HellForge does not compare between players: in co-op, everyone needs the same values.
 
 OTHER MODS IT TUNES WHEN THEY ARE INSTALLED
   Giblett's Laser Bushwhacker, Laser DMR, Rail Tank, Laser Tank, AMW-20 Apex, LAS-44 Nova, Incinerator, Pylon Launcher, Incendiary
@@ -51,7 +56,8 @@ OTHER MODS IT TUNES WHEN THEY ARE INSTALLED
   Warbond's LAS-22 Shear; and the AR-23L Liberator Legacy. Nothing here needs them: a mod that is not installed has its values skipped with one log line.
 
 INSTALL
-  1. Put meta-mender-0.9.8.zip in <HellForge>\mods (keep it as the zip).
+  Needs a HellForge nightly with mod SDK 23 or newer.
+  1. Put meta-mender-0.9.8.1.zip in <HellForge>\mods (keep it as the zip).
   2. Switch it on on the Mods page.
   3. Play. Changes apply to the next session.
 

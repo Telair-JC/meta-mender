@@ -307,15 +307,13 @@
     "GR-8 Recoilless Rifle": {
       "explosion.primary_impact.damage.ap_direct": 4,
       "reload.duration": 5,
-      "damage.primary.ap_direct": 16,
-      "damage.primary.ap_slight": 16,
-      "damage.primary.ap_large": 16,
+      "damage.primary.ap_direct": 8,
+      "damage.primary.ap_slight": 8,
+      "damage.primary.ap_large": 8,
       "damage.primary.ap_extreme": 6,
-      "damage.primary.durable_damage": 2850,
-      "damage.primary.standard_damage": 2850,
-      "terminal.primary.impact.explosion": 0,
-      "projectile.primary.penetration_slowdown": 0.6,
-      "terminal.primary.expiry.explosion": 248
+      "damage.primary.durable_damage": 2350,
+      "damage.primary.standard_damage": 2350,
+      "projectile.primary.penetration_slowdown": 0.6
     },
     "JAR-5 Dominator": {
       "ammunition.projectile": 202,

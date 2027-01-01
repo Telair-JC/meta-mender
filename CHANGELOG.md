@@ -2,6 +2,20 @@
 
 Every value is listed old → new on the [Complete patch notes](https://telair-jc.github.io/helldivers-hotfixer/). "Old" is the game's own value.
 
+## 0.9.8.1 (beta)
+
+Changes below are listed from 0.9.8 to 0.9.8.1. The pack's other five mods stay at 0.9.8.
+
+- GR-8 Recoilless Rifle, HEAT round reworked. The rocket breaks an armor plate, then shrapnel damages what is under it:
+  - New: 0.1 seconds after the hit, a second blast throws 10 pieces of shrapnel forward in a 4.5 degree cone. Each piece deals 250 damage (durable 250), with armor penetration 8 at direct and slight angles, 7 at large and 6 at extreme angles.
+  - Direct-hit damage 2850 → 2350 (durable 2850 → 2350)
+  - Direct-hit armor penetration 16 → 8 at direct, slight and large angles
+  - The round goes off where it hits again, as in the game. In 0.9.8 its blast waited until the shell stopped.
+  - The HE round is unchanged.
+- The shrapnel (on or off, pieces, cone angle, delay) can be changed on the GR-8's page in HellForge's F8 menu. In co-op, everyone needs the same values.
+- Fixed: Meta Mender made the Vanilla Plus Megapack's Foliage Pass-Through switch itself off.
+- Needs a HellForge nightly with mod SDK 23 or newer, as Arsenal Augmenter already does.
+
 ## 0.9.8 (beta)
 
 - No changes, revision changed to keep parity with modpack
